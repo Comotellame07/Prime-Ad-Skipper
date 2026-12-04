@@ -1,0 +1,50 @@
+{
+  "manifest_version": 3,
+  "name": "Prime Ad Skipper",
+  "version": "1.2.0",
+  "description": "Salta o acelera los anuncios de Prime Video. Gratis hasta 8x; saltos instantaneos y estadisticas con Premium.",
+  "homepage_url": "https://github.com/Comotellame07/Prime-Ad-Skipper",
+  "minimum_chrome_version": "110",
+  "permissions": ["storage"],
+  "action": {
+    "default_title": "Prime Ad Skipper",
+    "default_popup": "src/popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.primevideo.com/*",
+        "*://*.amazon.com/*",
+        "*://*.amazon.co.uk/*",
+        "*://*.amazon.de/*",
+        "*://*.amazon.co.jp/*",
+        "*://*.amazon.es/*",
+        "*://*.amazon.fr/*",
+        "*://*.amazon.it/*",
+        "*://*.amazon.ca/*",
+        "*://*.amazon.com.au/*",
+        "*://*.amazon.com.br/*",
+        "*://*.amazon.in/*",
+        "*://*.amazon.com.mx/*"
+      ],
+      "js": ["src/content.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Prime Ad Skipper — captura versión gratis</title>
+    <link rel="stylesheet" href="../../src/popup/popup.css" />
+    <link rel="stylesheet" href="harness.css" />
+  </head>
+  <body class="harness">
+    <div class="popup-shell">
+      <header class="header">
+        <div class="brand">
+          <span class="logo">AD</span>
+          <div>
+            <h1>Prime Ad Skipper</h1>
+            <p class="subtitle">Acelera o salta anuncios de Prime Video</p>
+          </div>
+        </div>
+      </header>
+
+      <section class="premium-card" data-state="free">
+        <div class="premium-info">
+          <span class="premium-badge">GRATIS</span>
+          <strong class="premium-title">Aceleración hasta 8x</strong>
+          <span class="premium-sub">Saltos instantáneos y estadísticas con Premium.</span>
+        </div>
+        <button class="buy-btn" type="button">Desbloquear</button>
+      </section>
+
+      <section class="status-card">
+        <span class="dot"></span>
+        <span id="status" data-state="on">Activo (reproduciendo)</span>
+      </section>
+
+      <main class="content">
+        <div class="row">
+          <label class="switch-row">
+            <span class="label">Activar extensión</span>
+            <span class="switch">
+              <input type="checkbox" checked />
+              <span class="slider"></span>
+            </span>
+          </label>
+        </div>
+
+        <div class="row">
+          <label class="switch-row">
+            <span class="label">
+              Saltar de inmediato
+              <span class="pro-badge">PRO</span>
+            </span>
+            <span class="switch">
+              <input type="checkbox" disabled />
+              <span class="slider"></span>
+            </span>
+          </label>
+        </div>
+
+        <div class="row column">
+          <div class="speed-header">
+            <span class="label">Velocidad de respaldo</span>
+            <span class="badge">8x</span>
+          </div>
+          <input type="range" min="2" max="8" step="1" value="8" />
+          <div class="range-labels"><span>2x</span><span>8x</span></div>
+        </div>
+
+        <div class="row">
+          <label class="switch-row">
+            <span class="label">Silenciar audio del anuncio</span>
+            <span class="switch">
+              <input type="checkbox" checked />
+              <span class="slider"></span>
+            </span>
+          </label>
+        </div>
+
+        <div class="row">
+          <label class="switch-row">
+            <span class="label">Clic automático en "Skip Ad"</span>
+            <span class="switch">
+              <input type="checkbox" checked />
+              <span class="slider"></span>
+            </span>
+          </label>
+        </div>
+
+        <div class="stats locked">
+          <div class="stat">
+            <span class="stat-value">—</span>
+            <span class="stat-label">anuncios</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value">—</span>
+            <span class="stat-label">ahorrado</span>
+          </div>
+          <button class="reset" type="button" disabled>Reiniciar</button>
+        </div>
+        <p class="locked-note">Las estadísticas están incluidas en Premium.</p>
+      </main>
+
+      <footer class="footer">
+        <p>Salta o acelera los anuncios del reproductor web. No afiliado a Amazon.</p>
+        <p class="footer-links">
+          <button class="link" type="button">¿Ya pagaste? Inicia sesión</button>
+          <span class="sep">·</span>
+          <a href="#">Términos</a>
+        </p>
+      </footer>
+    </div>
+
+    <div class="pitch">
+      <span class="kicker">PRIME AD SKIPPER</span>
+      <h1>Salta los anuncios.<br />Recupera tu tiempo.</h1>
+      <p class="lead">
+        Detecta los cortes de Prime Video y acelera hasta 8x gratis, con silencio
+        automático y clic en «Skip Ad». Sin rastrear tu navegación ni tocar tu cuenta.
+      </p>
+      <ul class="features">
+        <li>
+          <strong>Gratis, para siempre</strong>
+          <span>Aceleración hasta 8x, silencio automático y clic en «Skip Ad».</span>
+        </li>
+        <li>
+          <strong>Premium</strong>
+          <span>Salto instantáneo del corte, hasta 16x y estadísticas de tiempo ahorrado.</span>
+        </li>
+        <li>
+          <strong>Privado</strong>
+          <span>Sin analíticas ni acceso a tu cuenta de Amazon.</span>
+        </li>
+      </ul>
+      <div class="price-note">Premium: 4,99 € · pago único</div>
+    </div>
+
+    <div class="caption">Popup real de la extensión</div>
+  </body>
+</html>

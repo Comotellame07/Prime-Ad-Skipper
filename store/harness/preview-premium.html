@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Prime Ad Skipper — captura Premium</title>
+    <link rel="stylesheet" href="../../src/popup/popup.css" />
+    <link rel="stylesheet" href="harness.css" />
+  </head>
+  <body class="harness">
+    <div class="popup-shell">
+      <header class="header">
+        <div class="brand">
+          <span class="logo">AD</span>
+          <div>
+            <h1>Prime Ad Skipper</h1>
+            <p class="subtitle">Acelera o salta anuncios de Prime Video</p>
+          </div>
+        </div>
+      </header>
+
+      <section class="premium-card" data-state="paid">
+        <div class="premium-info">
+          <span class="premium-badge">PREMIUM</span>
+          <strong class="premium-title">Premium activo</strong>
+          <span class="premium-sub">cuenta@ejemplo.com</span>
+        </div>
+      </section>
+
+      <section class="status-card">
+        <span class="dot"></span>
+        <span id="status" data-state="on">Activo (reproduciendo)</span>
+      </section>
+
+      <main class="content">
+        <div class="row">
+          <label class="switch-row">
+            <span class="label">Activar extensión</span>
+            <span class="switch">
+              <input type="checkbox" checked />
+              <span class="slider"></span>
+            </span>
+          </label>
+        </div>
+
+        <div class="row">
+          <label class="switch-row">
+            <span class="label">Saltar de inmediato</span>
+            <span class="switch">
+              <input type="checkbox" checked />
+              <span class="slider"></span>
+            </span>
+          </label>
+        </div>
+
+        <div class="row column">
+          <div class="speed-header">
+            <span class="label">Velocidad de respaldo</span>
+            <span class="badge">16x</span>
+          </div>
+          <input type="range" min="2" max="16" step="1" value="16" />
+          <div class="range-labels"><span>2x</span><span>16x</span></div>
+        </div>
+
+        <div class="row">
+          <label class="switch-row">
+            <span class="label">Silenciar audio del anuncio</span>
+            <span class="switch">
+              <input type="checkbox" checked />
+              <span class="slider"></span>
+            </span>
+          </label>
+        </div>
+
+        <div class="row">
+          <label class="switch-row">
+            <span class="label">Clic automático en "Skip Ad"</span>
+            <span class="switch">
+              <input type="checkbox" checked />
+              <span class="slider"></span>
+            </span>
+          </label>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <span class="stat-value">37</span>
+            <span class="stat-label">anuncios</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value">24 min 10 s</span>
+            <span class="stat-label">ahorrado</span>
+          </div>
+          <button class="reset" type="button">Reiniciar</button>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <p>Salta o acelera los anuncios del reproductor web. No afiliado a Amazon.</p>
+        <p class="footer-links">
+          <button class="link" type="button">¿Ya pagaste? Inicia sesión</button>
+          <span class="sep">·</span>
+          <a href="#">Términos</a>
+        </p>
+      </footer>
+    </div>
+
+    <div class="pitch">
+      <span class="kicker">PRIME AD SKIPPER · PREMIUM</span>
+      <h1>El anuncio<br />desaparece.</h1>
+      <p class="lead">
+        Con Premium, el corte se salta de golpe en cuanto aparece: sin esperas, sin
+        bajar el volumen a mano y sin tocar el teclado. Hasta 16x si el salto no es
+        posible.
+      </p>
+      <ul class="features">
+        <li>
+          <strong>Salto instantáneo</strong>
+          <span>Avanza directo al final del corte con un seek seguro.</span>
+        </li>
+        <li>
+          <strong>Estadísticas</strong>
+          <span>Anuncios saltados y tiempo total ahorrado, en tu dispositivo.</span>
+        </li>
+        <li>
+          <strong>Restaura tu estado</strong>
+          <span>Vuelve a tu velocidad y audio originales al terminar.</span>
+        </li>
+      </ul>
+      <div class="price-note paid">Premium activo · pago único</div>
+    </div>
+
+    <div class="caption">Popup real de la extensión</div>
+  </body>
+</html>

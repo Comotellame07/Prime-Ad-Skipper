@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prime Ad Skipper</title>
+    <style>
+      :root { --bg:#0f171e; --card:#1a242f; --text:#e9eef2; --muted:#9aa6b2; --accent:#ff9900; }
+      * { box-sizing: border-box; }
+      body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+             background:radial-gradient(1200px 600px at 50% -10%, #1d2a38, var(--bg)); color:var(--text);
+             font-family:"Segoe UI",system-ui,-apple-system,sans-serif; }
+      .hero { text-align:center; padding: 40px 20px; }
+      .logo { width:88px; height:88px; border-radius:20px; margin: 0 auto 20px;
+              background:linear-gradient(135deg,#ff9900,#e07b00); color:#111; font-weight:800; font-size:30px;
+              display:flex; align-items:center; justify-content:center; letter-spacing:-1px;
+              box-shadow: 0 12px 40px rgba(255,153,0,.25); }
+      h1 { font-size: 32px; margin: 0 0 8px; }
+      p { color: var(--muted); max-width: 520px; margin: 0 auto 22px; line-height: 1.6; }
+      .links { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+      a.btn { text-decoration:none; padding: 11px 18px; border-radius: 9px; font-weight:600; font-size:14px; }
+      a.primary { background: var(--accent); color:#111; }
+      a.ghost { border:1px solid rgba(255,255,255,.15); color:var(--text); }
+      a.ghost:hover { border-color: var(--accent); }
+      footer { position:fixed; bottom:14px; left:0; right:0; text-align:center; color:var(--muted); font-size:11px; }
+    </style>
+  </head>
+  <body>
+    <main class="hero">
+      <div class="logo">AD</div>
+      <h1>Prime Ad Skipper</h1>
+      <p>Salta o acelera automáticamente los anuncios del reproductor web de Prime Video.
+         Gratis hasta 8x; saltos instantáneos y estadísticas con Premium.
+         <em>No afiliado a Amazon.</em></p>
+      <div class="links">
+        <a class="btn primary" href="./privacy.html">Política de privacidad</a>
+        <a class="btn ghost" href="./terms.html">Términos de venta</a>
+        <a class="btn ghost" href="https://github.com/Comotellame07/Prime-Ad-Skipper">GitHub</a>
+      </div>
+    </main>
+    <footer>© 2026 Prime Ad Skipper</footer>
+  </body>
+</html>

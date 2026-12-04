@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prime Ad Skipper</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="brand">
+        <span class="logo">AD</span>
+        <div>
+          <h1>Prime Ad Skipper</h1>
+          <p class="subtitle">Acelera o salta anuncios de Prime Video</p>
+        </div>
+      </div>
+    </header>
+
+    <section class="premium-card" id="premiumCard" data-state="free">
+      <div class="premium-info">
+        <span class="premium-badge" id="planBadge">GRATIS</span>
+        <strong class="premium-title" id="planTitle">Aceleración hasta 8x</strong>
+        <span class="premium-sub" id="planSub">Saltos instantáneos y estadísticas con Premium.</span>
+      </div>
+      <button id="buy" class="buy-btn" type="button">Desbloquear</button>
+    </section>
+
+    <section class="status-card">
+      <span class="dot"></span>
+      <span id="status" data-state="idle">Cargando...</span>
+    </section>
+
+    <main class="content">
+      <div class="row">
+        <label class="switch-row">
+          <span class="label">Activar extensión</span>
+          <span class="switch">
+            <input id="enabled" type="checkbox" checked />
+            <span class="slider"></span>
+          </span>
+        </label>
+      </div>
+
+      <div class="row">
+        <label class="switch-row" id="seekRow">
+          <span class="label">
+            Saltar de inmediato
+            <span id="seekLock" class="pro-badge">PRO</span>
+          </span>
+          <span class="switch">
+            <input id="seek" type="checkbox" checked />
+            <span class="slider"></span>
+          </span>
+        </label>
+      </div>
+
+      <div class="row column">
+        <div class="speed-header">
+          <span class="label">Velocidad de respaldo</span>
+          <span id="speedVal" class="badge">16x</span>
+        </div>
+        <input id="speed" type="range" min="2" max="16" step="1" value="16" />
+        <div class="range-labels"><span>2x</span><span id="speedMax">16x</span></div>
+      </div>
+
+      <div class="row">
+        <label class="switch-row">
+          <span class="label">Silenciar audio del anuncio</span>
+          <span class="switch">
+            <input id="mute" type="checkbox" checked />
+            <span class="slider"></span>
+          </span>
+        </label>
+      </div>
+
+      <div class="row">
+        <label class="switch-row">
+          <span class="label">Clic automático en "Skip Ad"</span>
+          <span class="switch">
+            <input id="autoClick" type="checkbox" checked />
+            <span class="slider"></span>
+          </span>
+        </label>
+      </div>
+
+      <div class="stats" id="stats">
+        <div class="stat">
+          <span id="ads" class="stat-value">0</span>
+          <span class="stat-label">anuncios</span>
+        </div>
+        <div class="stat">
+          <span id="saved" class="stat-value">0 s</span>
+          <span class="stat-label">ahorrado</span>
+        </div>
+        <button id="reset" class="reset" title="Reiniciar estadísticas">Reiniciar</button>
+      </div>
+      <p class="locked-note" id="statsLocked" hidden>
+        Las estadísticas están incluidas en Premium.
+      </p>
+    </main>
+
+    <footer class="footer">
+      <p>Salta o acelera los anuncios del reproductor web. No afiliado a Amazon.</p>
+      <p class="footer-links">
+        <button id="restore" class="link" type="button">¿Ya pagaste? Inicia sesión</button>
+        <span class="sep">·</span>
+        <a href="https://comotellame07.github.io/Prime-Ad-Skipper/terms.html" target="_blank" rel="noreferrer">Términos</a>
+      </p>
+    </footer>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
