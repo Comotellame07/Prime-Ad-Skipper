@@ -2,7 +2,7 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <title>Prime Ad Skipper — captura Premium</title>
+    <title>Stream Ad Skipper — captura límite diario</title>
     <link rel="stylesheet" href="../../src/popup/popup.css" />
     <link rel="stylesheet" href="harness.css" />
   </head>
@@ -12,23 +12,24 @@
         <div class="brand">
           <span class="logo">AD</span>
           <div>
-            <h1>Prime Ad Skipper</h1>
+            <h1>Stream Ad Skipper</h1>
             <p class="subtitle">Acelera o salta anuncios de Prime Video</p>
           </div>
         </div>
       </header>
 
-      <section class="premium-card" data-state="paid">
+      <section class="premium-card" data-state="beta">
         <div class="premium-info">
-          <span class="premium-badge">PREMIUM</span>
-          <strong class="premium-title">Premium activo</strong>
-          <span class="premium-sub">cuenta@ejemplo.com</span>
+          <span class="premium-badge">BETA</span>
+          <strong class="premium-title">16x + 10 saltos al día</strong>
+          <span class="premium-sub">Nivel beta: se queda contigo para siempre.</span>
         </div>
+        <button class="buy-btn" type="button">Ver Pro</button>
       </section>
 
       <section class="status-card">
         <span class="dot"></span>
-        <span id="status" data-state="on">Activo (reproduciendo)</span>
+        <span data-state="on">Activo (reproduciendo)</span>
       </section>
 
       <main class="content">
@@ -46,10 +47,16 @@
           <label class="switch-row">
             <span class="label">Saltar de inmediato</span>
             <span class="switch">
-              <input type="checkbox" checked />
+              <input type="checkbox" />
               <span class="slider"></span>
             </span>
           </label>
+          <p class="row-note">Sin saltos hasta mañana: sigue acelerando a 16x.</p>
+        </div>
+
+        <div class="row quota-row">
+          <span class="label">Saltos instantáneos hoy</span>
+          <span class="badge depleted">0/10</span>
         </div>
 
         <div class="row column">
@@ -81,52 +88,52 @@
           </label>
         </div>
 
-        <div class="stats">
+        <div class="stats locked">
           <div class="stat">
-            <span class="stat-value">37</span>
+            <span class="stat-value">—</span>
             <span class="stat-label">anuncios</span>
           </div>
           <div class="stat">
-            <span class="stat-value">24 min 10 s</span>
+            <span class="stat-value">—</span>
             <span class="stat-label">ahorrado</span>
           </div>
-          <button class="reset" type="button">Reiniciar</button>
+          <button class="reset" type="button" disabled>Reiniciar</button>
         </div>
+        <p class="locked-note">Las estadísticas son una función Pro.</p>
       </main>
 
       <footer class="footer">
-        <p>Salta o acelera los anuncios del reproductor web. No afiliado a Amazon.</p>
+        <p>Beta gratuita para ti: sin cuentas ni rastreo. No afiliado a Amazon.</p>
         <p class="footer-links">
-          <button class="link" type="button">¿Ya pagaste? Inicia sesión</button>
+          <button class="link" type="button">Qué incluirá Pro</button>
           <span class="sep">·</span>
-          <a href="#">Términos</a>
+          <a href="#">Privacidad</a>
         </p>
       </footer>
     </div>
 
     <div class="pitch">
-      <span class="kicker">PRIME AD SKIPPER · PREMIUM</span>
-      <h1>El anuncio<br />desaparece.</h1>
+      <span class="kicker">STREAM AD SKIPPER</span>
+      <h1>10 saltos al día.<br />Y 16x cuando se acaban.</h1>
       <p class="lead">
-        Con Premium, el corte se salta de golpe en cuanto aparece: sin esperas, sin
-        bajar el volumen a mano y sin tocar el teclado. Hasta 16x si el salto no es
-        posible.
+        Al llegar al límite diario no se rompe nada: el anuncio se acelera a 16x y
+        se silencia. Mañana vuelves a tener tus 10 saltos instantáneos.
       </p>
       <ul class="features">
         <li>
-          <strong>Salto instantáneo</strong>
-          <span>Avanza directo al final del corte con un seek seguro.</span>
+          <strong>Sin cortes raros</strong>
+          <span>Si no hay salto disponible, acelera y silencia el anuncio.</span>
         </li>
         <li>
-          <strong>Estadísticas</strong>
-          <span>Anuncios saltados y tiempo total ahorrado, en tu dispositivo.</span>
+          <strong>Se reinicia solo</strong>
+          <span>La cuota vuelve a 10 cada día, a medianoche local.</span>
         </li>
         <li>
-          <strong>Restaura tu estado</strong>
-          <span>Vuelve a tu velocidad y audio originales al terminar.</span>
+          <strong>Pro, sin límite</strong>
+          <span>Saltos ilimitados, estadísticas y todo lo que venga después.</span>
         </li>
       </ul>
-      <div class="price-note paid">Premium activo · pago único</div>
+      <div class="price-note">Beta gratuita · Pro en preparación</div>
     </div>
 
     <div class="caption">Popup real de la extensión</div>

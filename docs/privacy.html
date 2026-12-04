@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Prime Ad Skipper — Política de privacidad / Privacy Policy</title>
+    <title>Stream Ad Skipper — Política de privacidad / Privacy Policy</title>
     <style>
       :root { --bg:#0f171e; --card:#1a242f; --text:#e9eef2; --muted:#9aa6b2; --accent:#ff9900; }
       * { box-sizing: border-box; }
@@ -32,7 +32,7 @@
       <header>
         <div class="logo">AD</div>
         <div>
-          <h1>Prime Ad Skipper</h1>
+          <h1>Stream Ad Skipper</h1>
           <p class="sub">Política de privacidad · Privacy Policy — 2026-12-04</p>
         </div>
       </header>
@@ -40,100 +40,86 @@
       <div class="card">
         <p class="lang">Español</p>
         <h2>Resumen</h2>
-        <p>Prime Ad Skipper <strong>no rastrea tu navegación ni accede a tu cuenta de Amazon</strong>. Solo se comparte información con <strong>ExtensionPay</strong> y <strong>Stripe</strong> cuando decides comprar la versión Premium o iniciar sesión para recuperar una compra.</p>
+        <p class="note">Stream Ad Skipper <strong>no rastrea tu navegación ni accede a tu cuenta de Amazon</strong>. <strong>No hay cuentas, no hay analíticas y no se envía ningún dato a ningún servidor.</strong></p>
 
         <h3>Qué datos se guardan y dónde</h3>
         <ul>
-          <li><strong>Preferencias</strong> (activado/desactivado, salto instantáneo, velocidad, silencio, clic automático): se guardan con <code>chrome.storage.sync</code>. Si tienes la sincronización de Chrome activada, pueden sincronizarse entre tus dispositivos mediante el servicio de Google; el desarrollador no tiene acceso a ellos.</li>
-          <li><strong>Estadísticas</strong> (anuncios gestionados y tiempo ahorrado): se guardan con <code>chrome.storage.local</code>, solo en tu dispositivo. Solo se generan con Premium.</li>
-          <li><strong>Licencia Premium</strong> (estado de pago, correo e identificador de licencia): se guarda en <code>chrome.storage.local</code> y también en <code>chrome.storage.sync</code> a través de la librería ExtPay, para que puedas recuperar la compra en otro navegador o dispositivo.</li>
-          <li>Puedes borrar los datos locales desde el popup o desinstalando la extensión.</li>
-        </ul>
-
-        <h3>Pagos (solo si compras Premium)</h3>
-        <p class="note">El pago lo procesa <strong>Stripe</strong> a través de <strong>ExtensionPay</strong>. La extensión <strong>nunca ve ni almacena los datos de tu tarjeta</strong>.</p>
-        <ul>
-          <li>Se comparten con ExtensionPay/Stripe el <strong>correo electrónico</strong> que indiques y el <strong>estado de la compra</strong> (pagado, plan, fecha). ExtensionPay lo usa para verificar la licencia y Stripe para procesar el cobro y los reembolsos.</li>
-          <li>Base jurídica: ejecución del contrato de compra.</li>
-          <li>Políticas de terceros: <a href="https://extensionpay.com/privacy">ExtensionPay</a> · <a href="https://stripe.com/privacy">Stripe</a>.</li>
-          <li>Para solicitar la eliminación de los datos de tu licencia, escribe por el canal de contacto indicado abajo.</li>
+          <li><strong>Preferencias</strong> (activado/desactivado, salto instantáneo, velocidad, silencio, clic automático): se guardan con <code>storage.sync</code>. Si tienes la sincronización del navegador activada, pueden sincronizarse entre tus dispositivos mediante ese servicio; el desarrollador no tiene acceso a ellos.</li>
+          <li><strong>Cuota diaria de saltos</strong> (día y número de saltos usados): se guarda con <code>storage.local</code>, solo en tu dispositivo.</li>
+          <li><strong>Marca de beta</strong> (fecha y versión en la que instalaste la extensión): se guarda con <code>storage.local</code> y <code>storage.sync</code> para que conserves tu nivel beta si reinstalas. No contiene datos personales.</li>
+          <li><strong>Estadísticas</strong> (anuncios gestionados y tiempo ahorrado): se guardan con <code>storage.local</code>, solo en tu dispositivo, y solo cuando el nivel Pro esté activo.</li>
+          <li>Puedes borrar los datos locales desinstalando la extensión.</li>
         </ul>
 
         <h3>Qué NO hacemos</h3>
         <ul>
           <li>No recopilamos información de navegación ni de tu cuenta de Amazon.</li>
-          <li>No enviamos datos a servidores propios.</li>
-          <li>No usamos analíticas, rastreadores ni publicidad.</li>
-          <li>No vendemos ni compartimos datos con nadie más que los proveedores de pago citados.</li>
+          <li>No enviamos datos a servidores propios ni de terceros.</li>
+          <li>No usamos analíticas, rastreadores, publicidad ni cookies.</li>
+          <li>No vendemos ni compartimos datos con nadie.</li>
           <li>No accedemos a tus credenciales de Amazon.</li>
+          <li>No procesamos pagos: la beta es gratuita y no pide correo ni tarjeta.</li>
         </ul>
 
         <h3>Permisos y para qué se usan</h3>
         <ul>
-          <li><code>storage</code>: guardar ajustes, estadísticas y estado de licencia.</li>
+          <li><code>storage</code>: guardar ajustes, cuota diaria y marca de beta.</li>
           <li>Acceso a <code>primevideo.com</code> y dominios regionales de Amazon: ejecutar el script que detecta el reproductor y el temporizador de anuncios para poder saltarlos.</li>
           <li><code>all_frames</code>: el reproductor puede estar dentro de un iframe.</li>
         </ul>
 
         <h3>Código remoto</h3>
-        <p>La extensión no descarga ni ejecuta código remoto. La librería ExtPay va incluida en el paquete y solo se comunica con <code>extensionpay.com</code> para consultar el estado de la licencia.</p>
+        <p>La extensión no descarga ni ejecuta código remoto. Todo el código va incluido en el paquete.</p>
 
         <h3>Contacto</h3>
         <p>Dudas o solicitudes: <a href="https://github.com/Comotellame07/Prime-Ad-Skipper">github.com/Comotellame07/Prime-Ad-Skipper</a>.</p>
 
         <h3>Aviso de marcas</h3>
-        <p class="muted">Prime Ad Skipper no está afiliado, asociado ni respaldado por Amazon. "Prime Video" es una marca de Amazon.com, Inc. o sus filiales.</p>
+        <p class="muted">Stream Ad Skipper no está afiliado, asociado ni respaldado por Amazon. «Prime Video» es una marca de Amazon.com, Inc. o sus filiales.</p>
 
         <div class="divider"></div>
 
         <p class="lang">English</p>
         <h2>Summary</h2>
-        <p>Prime Ad Skipper <strong>does not track your browsing or access your Amazon account</strong>. Information is only shared with <strong>ExtensionPay</strong> and <strong>Stripe</strong> when you choose to buy the Premium version or log in to restore a purchase.</p>
+        <p class="note">Stream Ad Skipper <strong>does not track your browsing or access your Amazon account</strong>. <strong>There are no accounts, no analytics, and no data is sent to any server.</strong></p>
 
         <h3>What is stored and where</h3>
         <ul>
-          <li><strong>Preferences</strong> (enabled/disabled, instant skip, speed, mute, auto-click): stored via <code>chrome.storage.sync</code>. If Chrome sync is enabled, they may sync across your devices through Google's service; the developer has no access to them.</li>
-          <li><strong>Statistics</strong> (ads handled and time saved): stored via <code>chrome.storage.local</code>, on your device only. They are only generated with Premium.</li>
-          <li><strong>Premium licence</strong> (payment status, email and licence identifier): stored in <code>chrome.storage.local</code> and in <code>chrome.storage.sync</code> through the ExtPay library, so you can restore your purchase on another browser or device.</li>
-          <li>You can erase local data from the popup or by uninstalling the extension.</li>
-        </ul>
-
-        <h3>Payments (only if you buy Premium)</h3>
-        <p class="note">Payment is processed by <strong>Stripe</strong> through <strong>ExtensionPay</strong>. The extension <strong>never sees or stores your card details</strong>.</p>
-        <ul>
-          <li>The <strong>email address</strong> you provide and the <strong>purchase status</strong> (paid, plan, date) are shared with ExtensionPay/Stripe. ExtensionPay uses it to verify the licence and Stripe to process the charge and refunds.</li>
-          <li>Legal basis: performance of the purchase contract.</li>
-          <li>Third-party policies: <a href="https://extensionpay.com/privacy">ExtensionPay</a> · <a href="https://stripe.com/privacy">Stripe</a>.</li>
-          <li>To request deletion of your licence data, contact us through the channel below.</li>
+          <li><strong>Preferences</strong> (enabled/disabled, instant skip, speed, mute, auto-click): stored via <code>storage.sync</code>. If browser sync is enabled, they may sync across your devices through that service; the developer has no access to them.</li>
+          <li><strong>Daily skip quota</strong> (day and number of skips used): stored via <code>storage.local</code>, on your device only.</li>
+          <li><strong>Beta stamp</strong> (date and version when you installed the extension): stored in <code>storage.local</code> and <code>storage.sync</code> so you keep your beta tier if you reinstall. It contains no personal data.</li>
+          <li><strong>Statistics</strong> (ads handled and time saved): stored via <code>storage.local</code>, on your device only, and only when the Pro tier is active.</li>
+          <li>You can erase local data by uninstalling the extension.</li>
         </ul>
 
         <h3>What we do NOT do</h3>
         <ul>
           <li>We do not collect browsing or Amazon account information.</li>
-          <li>We do not send data to our own servers.</li>
-          <li>We do not use analytics, trackers or advertising.</li>
-          <li>We do not sell or share data with anyone other than the payment providers above.</li>
+          <li>We do not send data to our own servers or to any third party.</li>
+          <li>We do not use analytics, trackers, advertising or cookies.</li>
+          <li>We do not sell or share data with anyone.</li>
           <li>We do not access your Amazon credentials.</li>
+          <li>We do not process payments: the beta is free and asks for no email or card.</li>
         </ul>
 
         <h3>Permissions and why they are used</h3>
         <ul>
-          <li><code>storage</code>: to save settings, statistics and licence status.</li>
+          <li><code>storage</code>: to save settings, daily quota and beta stamp.</li>
           <li>Access to <code>primevideo.com</code> and regional Amazon domains: to run the script that detects the player and ad timer so ads can be skipped.</li>
           <li><code>all_frames</code>: the player may be embedded in an iframe.</li>
         </ul>
 
         <h3>Remote code</h3>
-        <p>The extension does not download or execute remote code. The ExtPay library is bundled in the package and only talks to <code>extensionpay.com</code> to check licence status.</p>
+        <p>The extension does not download or execute remote code. All code ships inside the package.</p>
 
         <h3>Contact</h3>
         <p>Questions or requests: <a href="https://github.com/Comotellame07/Prime-Ad-Skipper">github.com/Comotellame07/Prime-Ad-Skipper</a>.</p>
 
         <h3>Trademark notice</h3>
-        <p class="muted">Prime Ad Skipper is not affiliated with, associated with, or endorsed by Amazon. "Prime Video" is a trademark of Amazon.com, Inc. or its affiliates.</p>
+        <p class="muted">Stream Ad Skipper is not affiliated with, associated with, or endorsed by Amazon. "Prime Video" is a trademark of Amazon.com, Inc. or its affiliates.</p>
       </div>
 
-      <footer>© 2026 Prime Ad Skipper · <a href="./index.html">Inicio / Home</a> · <a href="./terms.html">Términos / Terms</a></footer>
+      <footer>© 2026 Stream Ad Skipper · <a href="./index.html">Inicio / Home</a> · <a href="./terms.html">Condiciones / Terms</a></footer>
     </div>
   </body>
 </html>

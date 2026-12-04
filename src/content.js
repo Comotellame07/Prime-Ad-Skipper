@@ -1,16 +1,15 @@
-// Prime Ad Skipper (Vivaldi) - content script
+// Stream Ad Skipper - content script
 // Detecta anuncios de Prime Video y los SALTA de inmediato (seek sobre
 // video.currentTime) o, si no es posible, los acelera y silencia. Restaura el
 // estado original del reproductor al terminar.
 //
-// Modelo freemium: la version gratuita acelera hasta 8x y silencia; el salto
-// instantaneo y las estadisticas requieren licencia Premium (ExtPay).
+// Niveles: "free" (8x y silencio, sin saltos), "beta" (16x y N saltos al dia,
+// se conserva para siempre) y "pro" (saltos ilimitados y estadisticas).
 
 (function () {
   "use strict";
 
   var DEFAULTS = { enabled: true, seek: true, speed: 16, mute: true, autoClick: true };
-  var FREE_MAX_SPEED = 8;
 
   // Contenedores conocidos del reproductor.
   var CONTAINER_SELECTORS = [
@@ -60,6 +59,9 @@
 
   var settings = Object.assign({}, DEFAULTS);
   var license = { paid: false, email: null, checkedAt: 0 };
+  var tier = "free";
+  var betaUser = false;
+  var skipQuota = { day: "", used: 0 };
   var adActive = false;
   var adStartedAt = 0;
   var saved = null;
@@ -69,6 +71,7 @@
   var started = false;
   var seekCooldownUntil = 0;
   var adCounted = false;
+  var skipCharged = false;
   var usedSpeed = false;
 
   function clamp(n, min, max) {
@@ -77,10 +80,51 @@
     return Math.min(max, Math.max(min, n));
   }
 
-  // Velocidad efectiva segun la licencia: 8x como maximo en la version gratis.
+  // Velocidad efectiva segun el nivel: 8x en gratis, 16x en beta y Pro.
   function effectiveSpeed() {
     var configured = clamp(settings.speed, 0.1, 16);
-    return license.paid ? configured : Math.min(configured, FREE_MAX_SPEED);
+    return Math.min(configured, appSpeedCap(tier));
+  }
+
+  // --- Cuota diaria de saltos instantaneos (solo beta) ---
+  function syncQuotaDay() {
+    var today = appTodayKey();
+    if (skipQuota.day !== today) {
+      skipQuota = { day: today, used: 0 };
+    }
+  }
+
+  function skipsLeft() {
+    syncQuotaDay();
+    var limit = appSkipLimit(tier);
+    if (!isFinite(limit)) return Infinity;
+    return Math.max(0, limit - (skipQuota.used || 0));
+  }
+
+  function consumeSkip() {
+    if (tier !== "beta") return; // Pro no necesita contador
+    syncQuotaDay();
+    skipQuota.used = (skipQuota.used || 0) + 1;
+    try {
+      chrome.storage.local.set({ skipQuota: skipQuota });
+    } catch (e) {
+      /* ignore */
+    }
+  }
+
+  function loadQuota() {
+    try {
+      chrome.storage.local.get({ skipQuota: null }, function (res) {
+        var q = res && res.skipQuota;
+        if (q && q.day === appTodayKey() && typeof q.used === "number") {
+          skipQuota = { day: q.day, used: q.used };
+        } else {
+          skipQuota = { day: appTodayKey(), used: 0 };
+        }
+      });
+    } catch (e) {
+      skipQuota = { day: appTodayKey(), used: 0 };
+    }
   }
 
   function isVisible(el) {
@@ -261,7 +305,11 @@
   }
 
   function recordStat(savedSeconds, countAd) {
-    if (!license.paid) return; // las estadisticas son una funcion Premium
+    if (APP_CONFIG.statsProOnly) {
+      if (tier !== "pro") return; // las estadisticas son una funcion Pro
+    } else if (tier === "free") {
+      return;
+    }
     try {
       chrome.storage.local.get({ stats: { ads: 0, savedSeconds: 0 } }, function (res) {
         var s = res && res.stats ? res.stats : { ads: 0, savedSeconds: 0 };
@@ -289,6 +337,7 @@
     adActive = true;
     adStartedAt = Date.now();
     adCounted = false;
+    skipCharged = false;
     usedSpeed = false;
     saved = {
       rate: clamp(video.playbackRate, 0.1, 16),
@@ -299,7 +348,8 @@
 
   // Intenta saltar el anuncio de golpe con un seek. Devuelve true si salto.
   function maybeSeekSkip(video, timerEl) {
-    if (!license.paid) return false;
+    if (tier === "free") return false;
+    if (tier === "beta" && skipsLeft() <= 0) return false; // cuota agotada: 16x
     if (Date.now() < seekCooldownUntil) return false;
     if (isSelfAd()) return false;
     var secs = parseRemainingSeconds(timerEl.textContent);
@@ -313,6 +363,10 @@
       return false;
     }
     seekCooldownUntil = Date.now() + (secs > BIG_SEEK ? 3000 : 1000);
+    if (!skipCharged) {
+      consumeSkip(); // un salto por anuncio, aunque hagan falta varios seeks
+      skipCharged = true;
+    }
     recordStat(skipTime, !adCounted);
     adCounted = true;
     return true;
@@ -401,17 +455,15 @@
       clearEndTimer();
       if (!adActive) startAd(video);
 
-      var seekable = license.paid && !!timer && !isSelfAd();
-      if (license.paid && settings.seek && seekable) {
+      var seekable = tier !== "free" && !!timer && !isSelfAd();
+      var seeked = false;
+      if (settings.seek && seekable) {
         var secs = parseRemainingSeconds(timer.textContent);
         if (secs != null && secs > 1) {
-          maybeSeekSkip(video, timer); // si esta en cooldown/pausa, reintenta luego
-        } else {
-          applySpeedMute(video); // no se puede interpretar el tiempo -> respaldo
+          seeked = maybeSeekSkip(video, timer);
         }
-      } else {
-        applySpeedMute(video); // respaldo: acelerar + silenciar
       }
+      if (!seeked) applySpeedMute(video); // respaldo: acelerar + silenciar
 
       if (settings.autoClick) tryClickSkip();
     } else if (adActive) {
@@ -426,15 +478,22 @@
     setInterval(tick, TICK_MS);
   }
 
+  function applyLicense(res) {
+    if (!res) return;
+    license = {
+      paid: !!res.paid,
+      email: res.email || null,
+      checkedAt: res.checkedAt || 0,
+    };
+    betaUser = !!res.betaUser;
+    tier = res.tier || appTier(license.paid, betaUser);
+  }
+
   function requestLicense() {
     try {
       chrome.runtime.sendMessage({ type: "getLicense" }, function (res) {
         if (chrome.runtime.lastError || !res) return;
-        license = {
-          paid: !!res.paid,
-          email: res.email || null,
-          checkedAt: res.checkedAt || 0,
-        };
+        applyLicense(res);
       });
     } catch (e) {
       /* sin contexto de extension */
@@ -442,6 +501,7 @@
   }
 
   function boot() {
+    loadQuota();
     requestLicense();
     try {
       chrome.storage.sync.get(DEFAULTS, function (res) {
@@ -455,13 +515,23 @@
 
   try {
     chrome.storage.onChanged.addListener(function (changes, area) {
-      if (area === "local" && changes.license && changes.license.newValue) {
-        var lic = changes.license.newValue;
-        license = {
-          paid: !!lic.paid,
-          email: lic.email || null,
-          checkedAt: lic.checkedAt || 0,
-        };
+      if (area === "local") {
+        if (changes.license && changes.license.newValue) {
+          var lic = changes.license.newValue;
+          license = {
+            paid: !!lic.paid,
+            email: lic.email || null,
+            checkedAt: lic.checkedAt || 0,
+          };
+          tier = appTier(license.paid, betaUser);
+        }
+        if (changes.betaUser) {
+          betaUser = !!changes.betaUser.newValue;
+          tier = appTier(license.paid, betaUser);
+        }
+        if (changes.skipQuota && changes.skipQuota.newValue) {
+          skipQuota = changes.skipQuota.newValue;
+        }
         return;
       }
       if (area !== "sync") return;
@@ -483,7 +553,10 @@
           skipping: adActive,
           hasPlayer: !!getVideo(),
           live: isLive(),
-          paid: !!license.paid,
+          paid: tier === "pro",
+          tier: tier,
+          skipsLeft: skipsLeft(),
+          skipLimit: appSkipLimit(tier),
         });
       }
     });

@@ -1,12 +1,12 @@
-# Capturas de pantalla (Chrome Web Store)
+# Capturas de pantalla (AMO / Firefox Add-ons)
 
-La tienda pide **1 a 5** capturas en **PNG o JPEG**, de **1280×800** o **640×400** px.
-Este proyecto incluye **2 capturas ya generadas**:
+AMO pide capturas en **PNG o JPEG**; el formato recomendado es **1280×800**. Este
+proyecto incluye **2 capturas ya generadas**:
 
 | Archivo | Contenido |
 | --- | --- |
-| `store/screenshot-1-gratis.png` | Popup real en versión gratuita: aviso Premium, saltos bloqueados y 8x máximo. |
-| `store/screenshot-2-premium.png` | Popup real con Premium activo: saltos, 16x y estadísticas. |
+| `store/screenshot-1-beta.png` | Popup real en nivel beta: 16x, cuota 10/10 y aviso de Pro. |
+| `store/screenshot-2-limite.png` | Popup con la cuota agotada: 0/10, aviso y respaldo a 16x. |
 
 Ambas son **1280×800, PNG de 24 bits sin transparencia**.
 
@@ -20,19 +20,30 @@ Ambas son **1280×800, PNG de 24 bits sin transparencia**.
 
 El harness está en `store/harness/`:
 
-- `preview-free.html` — estado gratuito.
-- `preview-premium.html` — estado Premium.
+- `preview-beta.html` — estado beta con cuota completa.
+- `preview-limit.html` — estado beta con la cuota agotada.
 - `harness.css` — lienzo de 1280×800 y composición.
+
+El script `scripts/capture-shots.ps1` genera versiones **autocontenidas** en
+`store/harness/build/` (ignorado por git): inyecta `popup.css` y `harness.css` como
+`<style>`, porque el servidor de vista previa bloquea las hojas externas por
+cross-origin y el popup saldría sin estilos.
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\capture-shots.ps1
+```
 
 Pasos:
 
-1. Abre el HTML del harness en un navegador Chromium (o con la herramienta de
-   navegador de OpenCode).
-2. Captura **página completa**. El lienzo mide 1280×800 CSS y el navegador lo
+1. Abre cada HTML de `store/harness/build/` en un navegador Chromium (o con la
+   herramienta de navegador de OpenCode).
+2. Comprueba antes de capturar que el popup tiene fondo oscuro, tipografía propia y
+   el texto con tildes correcto.
+3. Captura **página completa**. El lienzo mide 1280×800 CSS y el navegador lo
    renderiza a 1600×1000 (escala 1,25), así que hay que **reducir a 1280×800**
    manteniendo la proporción.
-3. Guarda en PNG de **24 bits** (sin canal alfa): `screenshot-1-gratis.png` y
-   `screenshot-2-premium.png`.
+4. Guarda en PNG de **24 bits** (sin canal alfa): `screenshot-1-beta.png` y
+   `screenshot-2-limite.png`.
 
 PowerShell para convertir a 24 bits:
 
@@ -44,7 +55,7 @@ $g = [System.Drawing.Graphics]::FromImage($bmp)
 $g.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
 $g.DrawImage($img, 0, 0, 1280, 800)
 $g.Dispose()
-$bmp.Save("store\screenshot-1-gratis.png", [System.Drawing.Imaging.ImageFormat]::Png)
+$bmp.Save("store\screenshot-1-beta.png", [System.Drawing.Imaging.ImageFormat]::Png)
 $bmp.Dispose(); $img.Dispose()
 ```
 
@@ -58,8 +69,7 @@ y vuelve a capturar.
 Puedes complementar con capturas reales del reproductor (por ejemplo, el badge
 **AD** durante un anuncio o el popup mostrando «Saltando anuncio...»):
 
-1. Instala la extensión en `vivaldi://extensions` (Modo desarrollador → Cargar
-   descomprimida).
+1. Instala la extensión en `about:debugging#/runtime/this-firefox`.
 2. Reproduce un contenido con anuncio.
 3. Captura y ajusta a **1280×800**.
 4. Guarda como `store/screenshot-3-badge.png`.
@@ -71,8 +81,8 @@ No incluyas datos personales (correo, nombre de perfil, etc.).
 ## Checklist final de assets
 
 - [x] `store/icon-128.png` (128×128)
-- [x] `store/screenshot-1-gratis.png` (1280×800)
-- [x] `store/screenshot-2-premium.png` (1280×800)
+- [x] `store/screenshot-1-beta.png` (1280×800)
+- [x] `store/screenshot-2-limite.png` (1280×800)
 - [ ] `store/screenshot-3-badge.png` (opcional, captura real)
 - [x] `store/promo-tile-440x280.png`
 - [x] `store/marquee-1400x560.png` (opcional)

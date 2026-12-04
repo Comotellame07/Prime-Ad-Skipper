@@ -86,7 +86,17 @@ h1 {
   border-radius: 8px;
 }
 
-.premium-card[data-state="paid"] {
+.premium-card[data-state="beta"] {
+  background: linear-gradient(135deg, rgba(0, 168, 225, 0.16), rgba(0, 168, 225, 0.04));
+  border-color: rgba(0, 168, 225, 0.4);
+}
+
+.premium-card[data-state="beta"] .premium-badge {
+  background: var(--accent-2);
+  color: #06222e;
+}
+
+.premium-card[data-state="pro"] {
   background: linear-gradient(135deg, rgba(46, 204, 113, 0.16), rgba(46, 204, 113, 0.04));
   border-color: rgba(46, 204, 113, 0.4);
 }
@@ -109,7 +119,7 @@ h1 {
   color: #111;
 }
 
-.premium-card[data-state="paid"] .premium-badge {
+.premium-card[data-state="pro"] .premium-badge {
   background: var(--green);
 }
 
@@ -289,6 +299,24 @@ h1 {
   padding: 2px 8px;
   border-radius: 6px;
   font-size: 12px;
+}
+
+.badge.depleted {
+  color: #e74c3c;
+}
+
+.quota-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.row-note {
+  margin-top: 6px;
+  font-size: 10.5px;
+  line-height: 1.4;
+  color: var(--muted);
 }
 
 input[type="range"] {

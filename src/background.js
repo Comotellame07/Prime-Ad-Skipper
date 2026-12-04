@@ -1,22 +1,24 @@
-// Prime Ad Skipper (Vivaldi) - service worker
-// Gestiona la insignia "AD" durante un anuncio y el estado de licencia Premium
-// (ExtensionPay / ExtPay.js). La licencia se cachea para funcionar sin conexion.
+// Stream Ad Skipper - background
+// En Chrome se ejecuta como service worker; en Firefox, como pagina de eventos
+// (manifest.background.scripts). Mantiene la insignia "AD" y resuelve el nivel
+// del usuario: "free", "beta" (conservado para siempre) o "pro".
+//
+// La beta no cobra ni hace peticiones de red: paywallEnabled = false en
+// config.js. La version con ExtPay queda etiquetada en v1.2.0-paywall.
 
-importScripts("vendor/ExtPay.js");
+if (typeof importScripts === "function") {
+  // Chrome no carga background.scripts; en Firefox config.js ya viene en el
+  // manifest y esta funcion no existe.
+  importScripts("config.js");
+}
 
-var EXTPAY_ID = "prime-ad-skipper";
-var extpay = ExtPay(EXTPAY_ID);
-extpay.startBackground();
-
-var LICENSE_CACHE_MS = 12 * 60 * 60 * 1000; // 12 h
 var DEFAULT_LICENSE = { paid: false, email: null, checkedAt: 0 };
-var TERMS_URL = "https://comotellame07.github.io/Prime-Ad-Skipper/terms.html";
 
 function openTab(url) {
   try {
     chrome.tabs.create({ url: url });
   } catch (e) {
-    /* ignore */
+    /* pestana no disponible */
   }
 }
 
@@ -30,57 +32,73 @@ function readLicense(cb) {
   }
 }
 
-function writeLicense(license, cb) {
+function readLocalBeta(cb) {
   try {
-    chrome.storage.local.set({ license: license }, function () {
-      if (cb) cb();
+    chrome.storage.local.get({ betaUser: null }, function (res) {
+      cb((res && res.betaUser) || null);
     });
   } catch (e) {
-    if (cb) cb();
+    cb(null);
   }
 }
 
-// Consulta a ExtensionPay y actualiza la cache. Si falla la red, devuelve la
-// ultima licencia conocida (un usuario Premium no pierde el acceso sin conexion).
-function fetchLicense(cb) {
-  var answered = false;
-  function finish(license) {
-    if (answered) return;
-    answered = true;
-    cb(license);
-  }
-  readLicense(function (cached) {
-    var pending;
+// La marca de beta vive en local; sync sirve para recuperarla tras reinstalar.
+function restoreBetaStamp(cb) {
+  readLocalBeta(function (localStamp) {
+    if (localStamp) return cb(true);
     try {
-      pending = extpay.getUser();
-    } catch (e) {
-      finish(cached);
-      return;
-    }
-    Promise.resolve(pending)
-      .then(function (user) {
-        var license = {
-          paid: !!(user && user.paid),
-          email: (user && user.email) || null,
-          checkedAt: Date.now(),
-        };
-        writeLicense(license, function () {
-          finish(license);
-        });
-      })
-      .catch(function () {
-        finish(cached);
+      chrome.storage.sync.get({ betaUser: null }, function (res) {
+        var stamp = (res && res.betaUser) || null;
+        if (!stamp) return cb(false);
+        try {
+          chrome.storage.local.set({ betaUser: stamp });
+        } catch (e) {
+          /* ignore */
+        }
+        cb(true);
       });
+    } catch (e) {
+      cb(false);
+    }
   });
 }
 
-function licenseFor(cb, maxAgeMs) {
-  readLicense(function (cached) {
-    if (cached && cached.checkedAt && Date.now() - cached.checkedAt < maxAgeMs) {
-      cb(cached);
-      return;
+function ensureBetaStamp(cb) {
+  if (!APP_CONFIG.betaBuild) return restoreBetaStamp(cb);
+  restoreBetaStamp(function (hasStamp) {
+    if (hasStamp) return cb(true);
+    var stamp = {
+      at: Date.now(),
+      version: chrome.runtime.getManifest().version,
+    };
+    try {
+      chrome.storage.local.set({ betaUser: stamp }, function () {
+        try {
+          chrome.storage.sync.set({ betaUser: stamp });
+        } catch (e) {
+          /* sync no disponible */
+        }
+        cb(true);
+      });
+    } catch (e) {
+      cb(true);
     }
-    fetchLicense(cb);
+  });
+}
+
+function currentTier(cb) {
+  ensureBetaStamp(function (betaUser) {
+    readLicense(function (license) {
+      var paid = !!APP_CONFIG.paywallEnabled && !!license.paid;
+      cb({
+        paid: paid,
+        email: paid ? license.email || null : null,
+        betaUser: !!betaUser,
+        tier: appTier(paid, betaUser),
+        proPrice: APP_CONFIG.proPrice,
+        checkedAt: license.checkedAt || 0,
+      });
+    });
   });
 }
 
@@ -93,6 +111,22 @@ function setBadge(tabId, skipping) {
   }
 }
 
+chrome.runtime.onInstalled.addListener(function () {
+  ensureBetaStamp(function () {
+    /* solo asegura la marca */
+  });
+});
+
+try {
+  chrome.runtime.onStartup.addListener(function () {
+    ensureBetaStamp(function () {
+      /* solo asegura la marca */
+    });
+  });
+} catch (e) {
+  /* onStartup no disponible */
+}
+
 chrome.runtime.onMessage.addListener(function (msg, sender, sendResponse) {
   if (!msg || !msg.type) return;
 
@@ -103,38 +137,13 @@ chrome.runtime.onMessage.addListener(function (msg, sender, sendResponse) {
   }
 
   if (msg.type === "getLicense") {
-    var maxAge =
-      typeof msg.maxAgeMs === "number" ? msg.maxAgeMs : LICENSE_CACHE_MS;
-    if (msg.refresh) fetchLicense(sendResponse);
-    else licenseFor(sendResponse, maxAge);
+    currentTier(sendResponse);
     return true;
   }
 
-  if (msg.type === "openPayment") {
-    try {
-      var payment = extpay.openPaymentPage(msg.plan || undefined);
-      if (payment && payment.catch) {
-        // Sin ExtPay configurado o sin red: al menos muestra las condiciones.
-        payment.catch(function () {
-          openTab(TERMS_URL);
-        });
-      }
-    } catch (e) {
-      openTab(TERMS_URL);
-    }
-    return;
-  }
-
-  if (msg.type === "openLogin") {
-    try {
-      var login = extpay.openLoginPage();
-      if (login && login.catch) {
-        login.catch(function () {
-          openTab(TERMS_URL);
-        });
-      }
-    } catch (e) {
-      openTab(TERMS_URL);
-    }
+  // En la beta no existe pasarela de pago: ambos botones abren la lista de
+  // espera de Pro (o el ancla del repositorio mientras no haya formulario).
+  if (msg.type === "openPayment" || msg.type === "openLogin") {
+    openTab(appProUrl());
   }
 });

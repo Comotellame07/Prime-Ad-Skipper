@@ -2,7 +2,7 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <title>Prime Ad Skipper — captura versión gratis</title>
+    <title>Stream Ad Skipper — captura beta</title>
     <link rel="stylesheet" href="../../src/popup/popup.css" />
     <link rel="stylesheet" href="harness.css" />
   </head>
@@ -12,24 +12,24 @@
         <div class="brand">
           <span class="logo">AD</span>
           <div>
-            <h1>Prime Ad Skipper</h1>
+            <h1>Stream Ad Skipper</h1>
             <p class="subtitle">Acelera o salta anuncios de Prime Video</p>
           </div>
         </div>
       </header>
 
-      <section class="premium-card" data-state="free">
+      <section class="premium-card" data-state="beta">
         <div class="premium-info">
-          <span class="premium-badge">GRATIS</span>
-          <strong class="premium-title">Aceleración hasta 8x</strong>
-          <span class="premium-sub">Saltos instantáneos y estadísticas con Premium.</span>
+          <span class="premium-badge">BETA</span>
+          <strong class="premium-title">16x + 10 saltos al día</strong>
+          <span class="premium-sub">Nivel beta: se queda contigo para siempre.</span>
         </div>
-        <button class="buy-btn" type="button">Desbloquear</button>
+        <button class="buy-btn" type="button">Ver Pro</button>
       </section>
 
       <section class="status-card">
         <span class="dot"></span>
-        <span id="status" data-state="on">Activo (reproduciendo)</span>
+        <span data-state="on">Activo (reproduciendo)</span>
       </section>
 
       <main class="content">
@@ -45,24 +45,26 @@
 
         <div class="row">
           <label class="switch-row">
-            <span class="label">
-              Saltar de inmediato
-              <span class="pro-badge">PRO</span>
-            </span>
+            <span class="label">Saltar de inmediato</span>
             <span class="switch">
-              <input type="checkbox" disabled />
+              <input type="checkbox" checked />
               <span class="slider"></span>
             </span>
           </label>
         </div>
 
+        <div class="row quota-row">
+          <span class="label">Saltos instantáneos hoy</span>
+          <span class="badge">10/10</span>
+        </div>
+
         <div class="row column">
           <div class="speed-header">
             <span class="label">Velocidad de respaldo</span>
-            <span class="badge">8x</span>
+            <span class="badge">16x</span>
           </div>
-          <input type="range" min="2" max="8" step="1" value="8" />
-          <div class="range-labels"><span>2x</span><span>8x</span></div>
+          <input type="range" min="2" max="16" step="1" value="16" />
+          <div class="range-labels"><span>2x</span><span>16x</span></div>
         </div>
 
         <div class="row">
@@ -96,41 +98,41 @@
           </div>
           <button class="reset" type="button" disabled>Reiniciar</button>
         </div>
-        <p class="locked-note">Las estadísticas están incluidas en Premium.</p>
+        <p class="locked-note">Las estadísticas son una función Pro.</p>
       </main>
 
       <footer class="footer">
-        <p>Salta o acelera los anuncios del reproductor web. No afiliado a Amazon.</p>
+        <p>Beta gratuita para ti: sin cuentas ni rastreo. No afiliado a Amazon.</p>
         <p class="footer-links">
-          <button class="link" type="button">¿Ya pagaste? Inicia sesión</button>
+          <button class="link" type="button">Qué incluirá Pro</button>
           <span class="sep">·</span>
-          <a href="#">Términos</a>
+          <a href="#">Privacidad</a>
         </p>
       </footer>
     </div>
 
     <div class="pitch">
-      <span class="kicker">PRIME AD SKIPPER</span>
+      <span class="kicker">STREAM AD SKIPPER</span>
       <h1>Salta los anuncios.<br />Recupera tu tiempo.</h1>
       <p class="lead">
-        Detecta los cortes de Prime Video y acelera hasta 8x gratis, con silencio
-        automático y clic en «Skip Ad». Sin rastrear tu navegación ni tocar tu cuenta.
+        Detecta los cortes de Prime Video, acelera y silencia el anuncio, y salta
+        de golpe hasta 10 veces al día. Sin cuentas, sin rastrear tu navegación.
       </p>
       <ul class="features">
         <li>
           <strong>Gratis, para siempre</strong>
-          <span>Aceleración hasta 8x, silencio automático y clic en «Skip Ad».</span>
+          <span>Hasta 8x, silencio automático y clic en «Skip Ad».</span>
         </li>
         <li>
-          <strong>Premium</strong>
-          <span>Salto instantáneo del corte, hasta 16x y estadísticas de tiempo ahorrado.</span>
+          <strong>Beta</strong>
+          <span>16x y 10 saltos instantáneos al día, gratis y sin fecha de caducidad.</span>
         </li>
         <li>
           <strong>Privado</strong>
-          <span>Sin analíticas ni acceso a tu cuenta de Amazon.</span>
+          <span>Sin analíticas, sin cuenta de Amazon y sin permisos de más.</span>
         </li>
       </ul>
-      <div class="price-note">Premium: 4,99 € · pago único</div>
+      <div class="price-note">Beta gratuita · Pro en preparación</div>
     </div>
 
     <div class="caption">Popup real de la extensión</div>

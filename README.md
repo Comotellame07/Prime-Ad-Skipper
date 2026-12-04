@@ -1,59 +1,74 @@
-# Prime Ad Skipper (Vivaldi)
+# Stream Ad Skipper
 
 Extensión de navegador (Manifest V3) que **salta o acelera automáticamente los
-anuncios de Prime Video**. Funciona en Vivaldi (y en cualquier navegador basado
-en Chromium: Chrome, Edge, Brave, Opera).
+anuncios de Prime Video**. Funciona en **Firefox** (AMO) y en navegadores
+Chromium: Vivaldi, Chrome, Edge, Brave u Opera.
 
-**Modelo freemium:** la versión gratuita acelera hasta 8x y silencia; **Premium**
-(4,99 € pago único) añade salto instantáneo, hasta 16x y estadísticas.
+> **Beta gratuita.** Todo el que instale durante la beta conserva su nivel beta
+> para siempre: 16x, silencio automático y 10 saltos instantáneos al día, sin
+> pagar nada y sin fecha de caducidad.
+
+## Niveles
+
+| | Gratis (nuevos usuarios) | Beta (quien instala ahora) | Pro (futuro) |
+| --- | --- | --- | --- |
+| Aceleración | 8x | **16x** | 16x |
+| Silencio automático | sí | sí | sí |
+| Clic en «Skip Ad» | sí | sí | sí |
+| Salto instantáneo | no | **10/día** | ilimitado |
+| Estadísticas | no | no | sí |
+
+Cuando se acaban los 10 saltos de la beta, la extensión sigue funcionando: acelera
+a 16x y silencia el anuncio. La cuota vuelve a 10 a medianoche local.
 
 ## Qué hace
 
 - **Salto instantáneo por seek** (`video.currentTime += tiempo restante`): el
-  anuncio desaparece de golpe (opción "Saltar de inmediato"). **Premium**.
-- **Clic automático en "Skip Ad"** en cuanto el botón está disponible.
-- **Aceleración de respaldo hasta 16x** (máximo de Chromium; **8x en la versión
-  gratuita**) cuando el seek no es posible (p. ej. anuncios propios de Amazon),
-  con **auto-silenciado** del audio.
+  anuncio desaparece de golpe. Disponible en beta (10/día) y Pro (ilimitado).
+- **Clic automático en «Skip Ad»** en cuanto el botón está disponible.
+- **Aceleración de respaldo** hasta 16x (8x en gratis) cuando el seek no es
+  posible (anuncios propios de Amazon, tiempo ilegible o directo), con
+  **auto-silenciado** del audio.
 - **Restaura tu estado**: vuelve a tu velocidad y audio normales al terminar el
   anuncio (respeta la velocidad que tuvieras puesta, p. ej. 1.5x).
-- **Badge "AD"** en el icono mientras está saltando un anuncio.
-- **Estadísticas locales** (anuncios saltados y tiempo ahorrado). **Premium**.
-- Popup de configuración: activar/desactivar, salto instantáneo, velocidad
-  (2x–16x), silenciar, clic automático y estado de la licencia.
+- **Badge «AD»** en el icono mientras hay un anuncio en curso.
+- **Estadísticas locales** (Pro): anuncios saltados y tiempo ahorrado.
+- **Sin red y sin cuentas**: no hay analíticas ni peticiones a servidores.
 
-## Licencia y pago (ExtensionPay)
+## Pro
 
-- La librería `src/vendor/ExtPay.js` (LGPL-3.0) consulta el estado de pago a
-  `extensionpay.com` y lo cachea; el cobro real lo procesa **Stripe**.
-- Identificador configurado: **`prime-ad-skipper`** (`EXTPAY_ID` en
-  `src/background.js`). Debe coincidir con el registrado en ExtensionPay.
-- Si aún no has configurado ExtensionPay/Stripe, la extensión funciona en modo
-  gratuito. Guía de activación en `PUBLISHING.md` (sección 2).
-- Sin conexión se respeta la última licencia conocida.
+El nivel **Pro** todavía no está a la venta. Cuando se active incluirá:
 
-## Instalación en Vivaldi (modo local)
+- Saltos instantáneos **ilimitados** (sin la cuota de 10 al día).
+- **Estadísticas** locales de anuncios saltados y tiempo ahorrado.
+- Precio previsto: **2,99 € pago único**, igual para todos.
+- Quien haya instalado durante la **beta** conserva su nivel beta gratis para
+  siempre, sin necesidad de pagar.
 
-1. Abre Vivaldi y ve a `vivaldi://extensions`.
-2. Activa **"Modo de desarrollador"** (arriba a la derecha).
-3. Pulsa **"Cargar descomprimida"**.
-4. Selecciona la carpeta `prime-ad-skipper-vivaldi`.
-5. Abre un título de [primevideo.com](https://www.primevideo.com) y reproduce.
-6. (Opcional) Fija el icono en la barra para acceder al popup.
+Si quieres que te avise cuando salga, el botón **«Ver Pro»** del popup abre el
+formulario de lista de espera (o esta página mientras no exista).
 
-## Uso
+## Instalación local
 
-- Todo funciona automáticamente. El popup permite ajustar opciones.
-- Si una opción no se aplica al instante, la extensión reacciona a los cambios
-  de configuración en la siguiente comprobación (~120 ms).
+**Firefox**
+
+1. Abre `about:debugging#/runtime/this-firefox`.
+2. **Cargar complemento temporal** → elige `manifest.json` de esta carpeta.
+3. Abre un título de [primevideo.com](https://www.primevideo.com) y reproduce.
+
+**Vivaldi / Chromium**
+
+1. Abre `vivaldi://extensions` (o `chrome://extensions`).
+2. Activa **Modo de desarrollador**.
+3. **Cargar descomprimida** → selecciona esta carpeta.
 
 ## Cómo funciona (técnico)
 
 Prime Video usa **SSAI** (Server-Side Ad Insertion): los anuncios van pegados
 dentro del mismo stream que el contenido. Por eso un adblocker tradicional no
 puede eliminarlos sin romper el reproductor. Esta extensión **no elimina** el
-anuncio: lo **salta con un seek** (Premium) o lo **acelera** y clica el botón de
-skip cuando existe.
+anuncio: lo **salta con un seek** o lo **acelera** y clica el botón de skip cuando
+existe.
 
 Detección (`src/content.js`):
 
@@ -67,30 +82,29 @@ Detección (`src/content.js`):
 | Anuncio propio Amazon | `.fu4rd6c.f1cw2swo` (no se hace seek; se acelera) |
 
 Flujo: detecta el temporizador de anuncio → guarda velocidad/audio originales →
-**seeks** `video.currentTime += (restante - 1)` (máx. 90 s por salto, con espera
-para no romper el player) → clica "Skip Ad" si existe → al desaparecer el
-indicador restaura el estado original. Si no se puede hacer seek (versión
-gratuita, anuncio propio, tiempo ilegible o directo), acelera a la velocidad de
-respaldo y silencia.
+**seek** `video.currentTime += (restante - 1)` (máx. 90 s por salto, con espera
+para no romper el player) → clica «Skip Ad» si existe → al desaparecer el
+indicador restaura el estado original. Si no se puede hacer seek (nivel gratis,
+cuota agotada, anuncio propio, tiempo ilegible o directo), acelera a la velocidad
+de respaldo y silencia.
 
 ## Mantenimiento / si deja de funcionar
 
 Amazon cambia el DOM y los nombres de clase con frecuencia. Si deja de saltar:
 
 1. Abre una página con anuncio, clic derecho sobre el contador del anuncio o el
-   botón "Omitir anuncio" → **Inspeccionar**.
+   botón «Omitir anuncio» → **Inspeccionar**.
 2. Copia el `class`/`data-testid` real del indicador o del botón.
 3. Añádelo a `AD_INDICATORS` o `AD_SKIP_SELECTORS` en `src/content.js`.
-4. Recarga la extensión en `vivaldi://extensions`.
+4. Recarga la extensión.
 
 ## Limitaciones (honestas)
 
 - **No elimina** el anuncio del stream (SSAI), pero lo **salta de golpe** con un
-  seek (un corte de 30 s desaparece al instante). Si no se puede, lo acelera.
-- Anuncios en **directo / deportes** no son saltables (forman parte del directo)
-  y la extensión se desactiva automáticamente en ellos.
-- Algunos anuncios (p. ej. los propios de Amazon) no admiten seek; esos se
-  aceleran y clican "Skip Ad" cuando se puede.
+  seek. Si no se puede, lo acelera.
+- Anuncios en **directo / deportes** no son saltables y la extensión se desactiva
+  automáticamente en ellos.
+- Algunos anuncios (p. ej. los propios de Amazon) no admiten seek.
 - Los selectores dependen del DOM de Amazon y pueden requerir actualizaciones.
 - El uso puede ir contra los Términos de Servicio de Amazon: úsalo bajo tu
   responsabilidad.
@@ -98,37 +112,59 @@ Amazon cambia el DOM y los nombres de clase con frecuencia. Si deja de saltar:
 ## Estructura
 
 ```
-prime-ad-skipper-vivaldi/
-├─ manifest.json
+stream-ad-skipper/
+├─ manifest.json          MV3 dual: Firefox + Chromium
+├─ LICENSE                MIT
 ├─ icons/                 iconos 16/32/48/128
+├─ docs/                  páginas públicas (privacidad y condiciones)
+├─ scripts/
+│  ├─ package.ps1         zip para AMO/Chrome Web Store
+│  ├─ capture-shots.ps1   capturas autocontenidas del popup
+│  └─ test-levels.js      pruebas de niveles, cuota y manifest
+├─ store/                 iconos de tienda, capturas y harness
 └─ src/
-   ├─ content.js          detección, skip y gating freemium
-   ├─ background.js       badge "AD" + licencia ExtPay
-   ├─ vendor/
-   │  ├─ ExtPay.js        librería de pagos (LGPL-3.0)
-   │  └─ ExtPay.LICENSE
+   ├─ config.js           marca, niveles y límites
+   ├─ content.js          detección, skip y cuotas
+   ├─ background.js       badge «AD», nivel y marca de beta
    └─ popup/              interfaz de configuración
-      ├─ popup.html
-      ├─ popup.css
-      └─ popup.js
 ```
 
-## Publicación en Chrome Web Store
+## Privacidad y condiciones
 
-La extensión está preparada para publicarse (Vivaldi instala extensiones desde la
-Chrome Web Store). Ver:
+- `PRIVACY.md` — no se recoge ni transmite ningún dato.
+- `docs/privacy.html` y `docs/terms.html` — versiones publicables.
+- `docs/index.html` — página de entrada.
 
-- `PUBLISHING.md` — pasos completos (cuenta dev, ExtensionPay/Stripe, zip, ficha,
-  privacidad, DSA).
-- `STORE_LISTING.md` — copy ES/EN, categoría, justificación de permisos y datos.
-- `PRIVACY.md` + `docs/privacy.html` — política de privacidad (GitHub Pages).
-- `docs/terms.html` — términos de venta y reembolsos (obligatorio al cobrar).
-- `store/` — icono 128, promo tile 440×280, marquee 1400×560, capturas y harness.
+## Publicación
 
-Generar el paquete `.zip`:
+- `PUBLISHING.md` — flujo de AMO (Firefox) y pasos para Chrome Web Store.
+- `STORE_LISTING.md` — ficha ES/EN, permisos, datos y notas al revisor.
+- `store/SCREENSHOTS.md` — cómo regenerar las capturas 1280×800.
+
+Generar el paquete:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\package.ps1
+# Firefox (AMO)
+powershell -ExecutionPolicy Bypass -File .\scripts\package.ps1 -Target firefox
+
+# Chrome Web Store
+powershell -ExecutionPolicy Bypass -File .\scripts\package.ps1 -Target chrome
 ```
 
-Salida: `release/prime-ad-skipper-<version>.zip` con `manifest.json` en la raíz.
+Salida: `release/stream-ad-skipper-<version>-firefox.zip` y
+`release/stream-ad-skipper-<version>-chrome.zip`, con `manifest.json` en la raíz.
+Cada tienda rechaza la clave de fondo de la otra, así que el script adapta el
+manifest en el staging: `background.scripts` para Firefox y
+`background.service_worker` para Chrome.
+
+Comprobar la lógica de niveles, la cuota y el manifest:
+
+```powershell
+node .\scripts\test-levels.js
+```
+
+### Nota sobre versiones
+
+La versión con paywall (ExtPay + Stripe) está etiquetada como `v1.2.0-paywall`.
+Si algún día se activa el cobro, se recupera desde esa etiqueta y se fusiona con
+la rama de la beta.

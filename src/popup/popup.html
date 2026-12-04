@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Prime Ad Skipper</title>
+    <title>Stream Ad Skipper</title>
     <link rel="stylesheet" href="popup.css" />
   </head>
   <body>
@@ -11,7 +11,7 @@
       <div class="brand">
         <span class="logo">AD</span>
         <div>
-          <h1>Prime Ad Skipper</h1>
+          <h1>Stream Ad Skipper</h1>
           <p class="subtitle">Acelera o salta anuncios de Prime Video</p>
         </div>
       </div>
@@ -20,10 +20,10 @@
     <section class="premium-card" id="premiumCard" data-state="free">
       <div class="premium-info">
         <span class="premium-badge" id="planBadge">GRATIS</span>
-        <strong class="premium-title" id="planTitle">Aceleración hasta 8x</strong>
-        <span class="premium-sub" id="planSub">Saltos instantáneos y estadísticas con Premium.</span>
+        <strong class="premium-title" id="planTitle">Hasta 8x + silencio</strong>
+        <span class="premium-sub" id="planSub">Saltos instantáneos y estadísticas en Pro.</span>
       </div>
-      <button id="buy" class="buy-btn" type="button">Desbloquear</button>
+      <button id="buy" class="buy-btn" type="button">Ver Pro</button>
     </section>
 
     <section class="status-card">
@@ -53,6 +53,12 @@
             <span class="slider"></span>
           </span>
         </label>
+        <p class="row-note" id="seekNote" hidden></p>
+      </div>
+
+      <div class="row quota-row" id="quotaRow" hidden>
+        <span class="label">Saltos instantáneos hoy</span>
+        <span id="quotaVal" class="badge">10/10</span>
       </div>
 
       <div class="row column">
@@ -96,19 +102,20 @@
         <button id="reset" class="reset" title="Reiniciar estadísticas">Reiniciar</button>
       </div>
       <p class="locked-note" id="statsLocked" hidden>
-        Las estadísticas están incluidas en Premium.
+        Las estadísticas son una función Pro.
       </p>
     </main>
 
     <footer class="footer">
-      <p>Salta o acelera los anuncios del reproductor web. No afiliado a Amazon.</p>
+      <p id="footerNote">Beta gratuita: sin cuentas ni rastreo. No afiliado a Amazon.</p>
       <p class="footer-links">
-        <button id="restore" class="link" type="button">¿Ya pagaste? Inicia sesión</button>
+        <button id="proLink" class="link" type="button">Qué incluirá Pro</button>
         <span class="sep">·</span>
-        <a href="https://comotellame07.github.io/Prime-Ad-Skipper/terms.html" target="_blank" rel="noreferrer">Términos</a>
+        <a id="privacyLink" href="https://github.com/Comotellame07/Prime-Ad-Skipper/blob/main/PRIVACY.md" target="_blank" rel="noreferrer">Privacidad</a>
       </p>
     </footer>
 
+    <script src="../config.js"></script>
     <script src="popup.js"></script>
   </body>
 </html>

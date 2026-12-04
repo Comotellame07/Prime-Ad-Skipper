@@ -1,6 +1,7 @@
 # Build / empaquetado
 release/
 *.zip
+store/harness/build/
 
 # Sistema
 .DS_Store
@@ -13,3 +14,5 @@ desktop.ini
 
 # Dependencias
 node_modules/
+
+src/popup/__test-*.html

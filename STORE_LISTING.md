@@ -1,7 +1,7 @@
-# Chrome Web Store — Ficha y metadatos
+# Stream Ad Skipper — ficha para AMO (Firefox Add-ons)
 
-Copiar y pegar en el **Chrome Web Store Developer Dashboard** al crear el item.
-Versión del paquete: **1.2.0**.
+Copiar y pegar en <https://addons.mozilla.org/developers/> al crear el add-on.
+Versión del paquete: **1.3.0**. Licencia: **MIT**.
 
 ---
 
@@ -9,24 +9,28 @@ Versión del paquete: **1.2.0**.
 
 | Campo | Valor |
 | --- | --- |
-| Nombre del producto | **Prime Ad Skipper** |
+| Nombre | **Stream Ad Skipper** |
 | Categoría | **Productividad** (Productivity) |
 | Idiomas del listado | **Español (es)** y **English (en)** |
-| Visibilidad | Pública (Public) |
-| Precio | **Freemium**: gratis hasta 8x; Premium 4,99 € pago único |
+| Visibilidad | Pública |
+| Precio | **Gratis** (beta). Pro futuro: 2,99 € pago único |
+| Licencia | MIT |
+| Política de privacidad | `https://github.com/Comotellame07/Prime-Ad-Skipper/blob/main/PRIVACY.md` |
+| Soporte | `https://github.com/Comotellame07/Prime-Ad-Skipper/issues` |
+| Web | `https://github.com/Comotellame07/Prime-Ad-Skipper` |
 
 ---
 
-## Descripción corta (máx. 132 caracteres)
+## Descripción corta (máx. 250 caracteres en AMO)
 
-**ES (predeterminado):**
+**ES:**
 ```
-Salta o acelera los anuncios de Prime Video. Gratis hasta 8x; saltos instantáneos y estadísticas con Premium.
+Acelera o salta los anuncios de Prime Video. Gratis hasta 8x con silencio automático; durante la beta, 16x y 10 saltos instantáneos al día.
 ```
 
 **EN:**
 ```
-Skip or speed through Prime Video ads. Free up to 8x; instant skips and stats with Premium.
+Speed through or skip Prime Video ads. Free up to 8x with automatic mute; during the beta, 16x and 10 instant skips per day.
 ```
 
 ---
@@ -36,71 +40,73 @@ Skip or speed through Prime Video ads. Free up to 8x; instant skips and stats wi
 ### ES
 
 ```
-Prime Ad Skipper mejora tu experiencia de reproducción en el reproductor web de Prime Video: detecta los cortes promocionales y los salta o acelera automáticamente, sin que tengas que tocar el teclado.
+Stream Ad Skipper mejora tu experiencia en el reproductor web de Prime Video: detecta los cortes promocionales y los salta o acelera automáticamente, sin que tengas que tocar el teclado.
+
+NIVELES
+• Gratis: aceleración hasta 8x, silencio automático y clic en «Skip Ad».
+• Beta (quien instala ahora): 16x, silencio automático y 10 saltos instantáneos al día. Se conserva para siempre y no caduca.
+• Pro (futuro): saltos ilimitados y estadísticas. Precio previsto 2,99 €, pago único.
 
 QUÉ HACE
-• Salto instantáneo (Premium): cuando aparece un anuncio, avanza la reproducción de golpe hasta el final del corte (seek), de forma que desaparece en un instante.
-• Clic automático en "Skip Ad" / "Omitir anuncio" en cuanto el botón está disponible.
-• Aceleración de respaldo hasta 16x con silenciado automático cuando el salto instantáneo no es posible (por ejemplo, anuncios propios de la plataforma). En la versión gratuita el máximo es 8x.
-• Restaura tu estado al terminar: vuelve a tu velocidad y a tu audio normales, incluida la velocidad personalizada que tuvieras puesta.
+• Salto instantáneo: cuando aparece un anuncio, avanza la reproducción de golpe hasta el final del corte (seek). Disponible en beta (10 al día) y Pro (ilimitado).
+• Clic automático en «Skip Ad» / «Omitir anuncio» en cuanto el botón está disponible.
+• Aceleración de respaldo hasta 16x (8x en gratis) con silenciado automático cuando el salto no es posible (anuncios propios de la plataforma, tiempo ilegible o directo).
+• Restaura tu estado al terminar: vuelve a tu velocidad y audio normales, incluida la velocidad personalizada que tuvieras puesta.
 • Ajustes en el popup: activar/desactivar, velocidad de respaldo (2x–16x), silenciar y clic automático.
-• Estadísticas locales (Premium): anuncios gestionados y tiempo ahorrado. Puedes reiniciarlas cuando quieras.
+• Estadísticas locales (solo Pro): anuncios gestionados y tiempo ahorrado.
 
-GRATIS VS PREMIUM
-• Gratis: aceleración de hasta 8x, silenciado automático y clic en "Skip Ad".
-• Premium (4,99 €, pago único): salto instantáneo sin límite, aceleración hasta 16x y estadísticas.
-
-QUIÉN VENDE
-La versión Premium la vende directamente el desarrollador, no Google ni Amazon. Precio con IVA incluido, pago único (no es suscripción) y reembolso completo dentro de los 14 días siguientes a la compra. Términos de venta: https://comotellame07.github.io/Prime-Ad-Skipper/terms.html
+CUOTA DIARIA DE LA BETA
+Al llegar a los 10 saltos, la extensión sigue funcionando: acelera a 16x y silencia el anuncio. La cuota vuelve a 10 a medianoche local.
 
 CÓMO FUNCIONA
-El reproductor web de Prime Video entrega los anuncios dentro del mismo flujo de vídeo. Por eso, en lugar de "bloquear" peticiones, la extensión observa la interfaz del reproductor y actúa sobre el elemento de vídeo: salta el corte con un seek o, si no es posible, acelera y silencia el audio hasta que vuelve el contenido. No modifica tu cuenta ni envía datos de navegación a ningún servidor.
+El reproductor web de Prime Video entrega los anuncios dentro del mismo flujo de vídeo. Por eso, en lugar de «bloquear» peticiones, la extensión observa la interfaz del reproductor y actúa sobre el elemento de vídeo: salta el corte con un seek o, si no es posible, acelera y silencia el audio hasta que vuelve el contenido. No modifica tu cuenta ni envía datos de navegación a ningún servidor.
 
 PRIVACIDAD
-No rastrea tu navegación ni accede a tu cuenta de Amazon. Tus ajustes y estadísticas se guardan solo en tu navegador. Si compras Premium, tu correo y el estado del pago se comparten con ExtensionPay y Stripe para verificar la licencia. Ver la política de privacidad.
+No rastrea tu navegación ni accede a tu cuenta de Amazon. No hay cuentas, analíticas ni peticiones de red. Tus ajustes, la cuota y la marca de beta se guardan solo en tu navegador.
 
 NOTAS
-• Funciona en navegadores basados en Chromium.
+• Funciona en Firefox 128 o superior y en navegadores basados en Chromium.
 • Los anuncios de retransmisiones en directo (deportes) no son saltables: forman parte del directo, así que la extensión se desactiva en esos casos.
-• Los selectores de la interfaz pueden cambiar cuando la plataforma actualiza su reproductor; la extensión procura mantenerse robusta y es fácil de actualizar.
+• Los selectores de la interfaz pueden cambiar cuando la plataforma actualiza su reproductor.
 
 AVISO
-Prime Ad Skipper no está afiliado, asociado ni respaldado por Amazon. "Prime Video" es una marca de Amazon.com, Inc. o sus filiales. Úsala bajo tu responsabilidad y respetando los términos del servicio que utilices.
+Stream Ad Skipper no está afiliado, asociado ni respaldado por Amazon. «Prime Video» es una marca de Amazon.com, Inc. o sus filiales. Úsala bajo tu responsabilidad y respetando los términos del servicio que utilices.
 ```
 
 ### EN
 
 ```
-Prime Ad Skipper improves your viewing experience on the Prime Video web player by detecting promotional breaks and automatically skipping or speeding through them, so you don't have to touch your keyboard.
+Stream Ad Skipper improves your viewing experience on the Prime Video web player by detecting promotional breaks and automatically skipping or speeding through them, so you don't have to touch your keyboard.
+
+TIERS
+• Free: acceleration up to 8x, automatic mute and "Skip Ad" clicking.
+• Beta (install now): 16x, automatic mute and 10 instant skips per day. Kept forever, no expiry.
+• Pro (future): unlimited skips and statistics. Planned price €2.99, one-time payment.
 
 WHAT IT DOES
-• Instant skip (Premium): when an ad appears, playback jumps straight to the end of the break (seek), so it disappears in an instant.
+• Instant skip: when an ad appears, playback jumps straight to the end of the break (seek). Available in beta (10/day) and Pro (unlimited).
 • Automatic click on "Skip Ad" as soon as the button becomes available.
-• Fallback acceleration up to 16x with automatic mute when an instant skip isn't possible (for example, the platform's own promos). The free version is capped at 8x.
+• Fallback acceleration up to 16x (8x on free) with automatic mute when a skip isn't possible (the platform's own promos, unreadable timer or live streams).
 • Restores your state when the break ends: your normal speed and audio come back, including any custom playback speed you had set.
 • Popup controls: enable/disable, fallback speed (2x–16x), mute and auto-click.
-• Local statistics (Premium): ads handled and time saved. Reset anytime.
+• Local statistics (Pro only): ads handled and time saved.
 
-FREE VS PREMIUM
-• Free: acceleration up to 8x, automatic mute and "Skip Ad" clicking.
-• Premium (€4.99, one-time payment): unlimited instant skip, acceleration up to 16x and statistics.
-
-WHO SELLS IT
-The Premium version is sold directly by the developer, not by Google or Amazon. Price includes VAT, one-time payment (not a subscription), with a full refund within 14 days of purchase. Terms of sale: https://comotellame07.github.io/Prime-Ad-Skipper/terms.html
+BETA DAILY QUOTA
+When the 10 skips run out, the extension keeps working: it accelerates to 16x and mutes the ad. The quota resets to 10 at local midnight.
 
 HOW IT WORKS
 The Prime Video web player delivers ads within the same video stream. Instead of blocking requests, the extension watches the player UI and acts on the video element: it seeks past the break or, if that isn't possible, accelerates and mutes the audio until the content resumes. It doesn't modify your account or send browsing data to any server.
 
 PRIVACY
-It does not track your browsing or access your Amazon account. Your settings and statistics are stored only in your browser. If you buy Premium, your email and payment status are shared with ExtensionPay and Stripe to verify the licence. See the privacy policy.
+It does not track your browsing or access your Amazon account. There are no accounts, analytics or network requests. Your settings, quota and beta stamp are stored only in your browser.
 
 NOTES
-• Works on Chromium-based browsers.
+• Works on Firefox 128+ and Chromium-based browsers.
 • Ads during live broadcasts (sports) cannot be skipped: they are part of the live feed, so the extension stays inactive in those cases.
-• Player selectors may change when the platform updates its player; the extension aims to stay robust and is easy to update.
+• Player selectors may change when the platform updates its player.
 
 DISCLAIMER
-Prime Ad Skipper is not affiliated with, associated with, or endorsed by Amazon. "Prime Video" is a trademark of Amazon.com, Inc. or its affiliates. Use it at your own responsibility and in compliance with the terms of service you use.
+Stream Ad Skipper is not affiliated with, associated with, or endorsed by Amazon. "Prime Video" is a trademark of Amazon.com, Inc. or its affiliates. Use it at your own responsibility and in compliance with the terms of service you use.
 ```
 
 ---
@@ -119,73 +125,88 @@ Automatically skip or speed through advertisements in the Prime Video web player
 
 ---
 
-## Justificación de permisos (Permission justification)
+## Justificación de permisos
 
 **storage**
-- ES: Guardar localmente tus preferencias (activado/desactivado, salto instantáneo, velocidad, silencio, clic automático), las estadísticas y el estado de la licencia Premium. No se transmite nada salvo la verificación de licencia con ExtensionPay.
-- EN: Store your preferences locally (enabled/disabled, instant skip, speed, mute, auto-click), statistics and Premium licence status. Nothing is transmitted except licence verification with ExtensionPay.
+- ES: Guardar localmente preferencias, cuota diaria de saltos y marca de beta. No se transmite nada.
+- EN: Store preferences, daily skip quota and beta stamp locally. Nothing is transmitted.
 
 **Acceso a sitios / content script matches (`*://*.primevideo.com/*`, `*://*.amazon.*/…`)**
-- ES: El reproductor de Prime Video se sirve desde primevideo.com y desde dominios regionales de Amazon (amazon.com/gp/video, etc.). El content script necesita ejecutarse en esas páginas para localizar el reproductor y el temporizador del anuncio y poder saltarlo.
-- EN: The Prime Video player is served from primevideo.com and regional Amazon domains (amazon.com/gp/video, etc.). The content script must run on those pages to locate the player and the ad timer in order to skip the break.
+- ES: El reproductor de Prime Video se sirve desde primevideo.com y desde dominios regionales de Amazon (amazon.com/gp/video, etc.). El content script necesita ejecutarse en esas páginas para localizar el reproductor y el temporizador del anuncio.
+- EN: The Prime Video player is served from primevideo.com and regional Amazon domains (amazon.com/gp/video, etc.). The content script must run on those pages to locate the player and the ad timer.
 
 **all_frames: true**
 - ES: El reproductor puede estar embebido en un iframe; el script se ejecuta en todos los frames de esos dominios para detectarlo correctamente.
 - EN: The player may be embedded in an iframe; the script runs in all frames of those domains to detect it reliably.
 
 **Sin código remoto**
-- ES: Todo el código va incluido en el paquete, incluida la librería de pagos ExtPay. No se descarga ni evalúa código remoto.
-- EN: All code ships inside the package, including the ExtPay payment library. No remote code is downloaded or evaluated.
+- ES: Todo el código va incluido en el paquete. No se descarga ni evalúa código remoto.
+- EN: All code ships inside the package. No remote code is downloaded or evaluated.
+
+**Sin permisos de red propios**
+- ES: No hay `host_permissions` adicionales ni llamadas a servidores. Solo se ejecuta el content script en los dominios indicados.
+- EN: There are no extra `host_permissions` and no server calls. The content script only runs on the listed domains.
 
 ---
 
-## Divulgación de datos (Data usage)
+## Divulgación de datos (AMO Data collection)
 
-- ¿Recopila datos de usuario? **Sí, solo si compras Premium**: correo electrónico y estado de pago.
-- ¿Recopila datos de navegación o de la cuenta de Amazon? **No.**
-- ¿Vende datos a terceros? **No.**
-- ¿Usa datos para fines no relacionados? **No.**
-- ¿Usa datos para determinar solvencia o préstamos? **No.**
-- ¿Transmite datos fuera del dispositivo? **Sí, solo para gestionar el pago**: correo y estado de la compra se envían a ExtensionPay y Stripe cuando compras o restauras la licencia.
-- Ajustes: `chrome.storage.sync` (puede sincronizarse mediante la cuenta de Google del usuario a través del servicio de Chrome; el desarrollador no accede a ellos).
-- Estadísticas: `chrome.storage.local` (solo en el dispositivo).
-- Licencia: estado de pago y correo, almacenados localmente y sincronizados por ExtPay para poder restaurar la compra.
+- ¿Recopila datos de usuario? **No.**
+- `browser_specific_settings.gecko.data_collection_permissions.required`: `["none"]`.
+- ¿Datos de navegación o de la cuenta de Amazon? **No.**
+- ¿Transmite datos fuera del dispositivo? **No.**
+- Ajustes: `storage.sync` (puede sincronizarse mediante la cuenta del navegador; el desarrollador no accede a ellos).
+- Cuota y marca de beta: `storage.local`.
+- Estadísticas: `storage.local`, solo en nivel Pro.
 
-URL de política de privacidad:
+URL de privacidad:
 ```
-https://comotellame07.github.io/Prime-Ad-Skipper/privacy.html
-```
-
-URL de términos de venta:
-```
-https://comotellame07.github.io/Prime-Ad-Skipper/terms.html
+https://github.com/Comotellame07/Prime-Ad-Skipper/blob/main/PRIVACY.md
 ```
 
 ---
 
-## Assets requeridos / recomendados
+## Assets
 
 | Asset | Tamaño | Estado |
 | --- | --- | --- |
-| Icono de tienda | 128×128 PNG | `store/icon-128.png` ✅ |
-| Captura 1 (obligatoria) | 1280×800 o 640×400 | `store/screenshot-1-gratis.png` ✅ |
-| Captura 2 (opcional) | 1280×800 o 640×400 | `store/screenshot-2-premium.png` ✅ |
-| Promo tile pequeña | 440×280 PNG | `store/promo-tile-440x280.png` ✅ |
-| Marquee (opcional) | 1400×560 PNG | `store/marquee-1400x560.png` ✅ |
+| Icono del add-on | 128×128 PNG | `store/icon-128.png` |
+| Captura 1 | 1280×800 PNG | `store/screenshot-1-beta.png` |
+| Captura 2 | 1280×800 PNG | `store/screenshot-2-limite.png` |
+| Promo tile | 440×280 PNG | `store/promo-tile-440x280.png` |
+| Marquee (opcional) | 1400×560 PNG | `store/marquee-1400x560.png` |
 
 ---
 
-## Checklist de la ficha (resumen)
+## Notas para el revisor (Reviewer notes)
 
-- [ ] Nombre: **Prime Ad Skipper**
+```
+This add-on has no accounts, no analytics and makes no network requests. It runs a
+content script only on primevideo.com and regional Amazon domains to detect the
+video element and the ad timer, then either seeks past the ad or accelerates and
+mutes it. Settings, the daily skip quota and a local beta stamp are stored with the
+storage API. The bundled code is plain JavaScript; nothing is loaded remotely.
+
+To test without an Amazon account: install the add-on, open the popup (it should
+show the BETA tier and 10 skips) and move the fallback speed slider. The ad-skipping
+logic only activates when a Prime Video player with an ad timer is present.
+
+Firefox 128+ is required because the manifest uses the MV3 event page
+(background.scripts) and the data_collection_permissions key.
+```
+
+---
+
+## Checklist de la ficha
+
+- [ ] Nombre: **Stream Ad Skipper**
 - [ ] Categoría: **Productividad**
 - [ ] Idiomas: **es + en**
-- [ ] Descripción corta (≤132) y larga pegadas
-- [ ] **Declarar que parte de la función requiere pago** (freemium 8x / Premium)
+- [ ] Descripción corta y larga pegadas
+- [ ] Licencia: **MIT**
 - [ ] Propósito único rellenado
 - [ ] Justificación de permisos rellenada
-- [ ] Divulgación de datos: correo + estado de pago vía ExtensionPay/Stripe
+- [ ] Data collection: **none**
 - [ ] URL de privacidad válida
-- [ ] URL de términos de venta válida
 - [ ] Icono 128×128 y ≥1 captura 1280×800
-- [ ] DSA / trader (UE): **trader** al vender Premium
+- [ ] Notas para el revisor pegadas

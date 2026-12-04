@@ -1,12 +1,18 @@
-// Prime Ad Skipper (Vivaldi) - popup
+// Stream Ad Skipper - popup
+// Tres niveles: gratis (8x, sin saltos), beta (16x + cuota diaria, permanente)
+// y Pro (saltos ilimitados + estadísticas).
 "use strict";
 
 var DEFAULTS = { enabled: true, seek: true, speed: 16, mute: true, autoClick: true };
-var FREE_MAX_SPEED = 8;
-var PAYWALL_URL = "https://comotellame07.github.io/Prime-Ad-Skipper/terms.html";
 
 var savedSettings = Object.assign({}, DEFAULTS);
-var license = { paid: false, email: null };
+var state = {
+  tier: "free",
+  paid: false,
+  betaUser: false,
+  quotaDay: "",
+  quotaUsed: 0,
+};
 
 function $(id) {
   return document.getElementById(id);
@@ -23,11 +29,11 @@ function fmtTime(sec) {
   return h + " h " + m + " min";
 }
 
-function setStatus(text, state) {
+function setStatus(text, value) {
   var el = $("status");
   if (!el) return;
   el.textContent = text;
-  el.dataset.state = state;
+  el.dataset.state = value;
 }
 
 function updateStatus() {
@@ -43,18 +49,18 @@ function updateStatus() {
         return;
       }
       try {
-        chrome.tabs.sendMessage(tab.id, { type: "getState" }, function (state) {
-          if (chrome.runtime.lastError || !state) {
+        chrome.tabs.sendMessage(tab.id, { type: "getState" }, function (info) {
+          if (chrome.runtime.lastError || !info) {
             setStatus("Abre un video de Prime Video", "idle");
             return;
           }
-          if (!state.enabled) {
+          if (!info.enabled) {
             setStatus("Desactivado", "off");
-          } else if (state.skipping) {
+          } else if (info.skipping) {
             setStatus("Saltando anuncio...", "on");
-          } else if (state.live) {
+          } else if (info.live) {
             setStatus("En vivo: no hay anuncios que saltar", "idle");
-          } else if (state.hasPlayer) {
+          } else if (info.hasPlayer) {
             setStatus("Activo (reproduciendo)", "on");
           } else {
             setStatus("Activo (esperando video)", "idle");
@@ -69,58 +75,144 @@ function updateStatus() {
   }
 }
 
-// Refleja el estado de la licencia en toda la interfaz.
-function applyLicenseUI() {
-  var paid = !!license.paid;
-  var card = $("premiumCard");
-  if (card) card.dataset.state = paid ? "paid" : "free";
+function quotaUsedToday() {
+  return state.quotaDay === appTodayKey() ? Number(state.quotaUsed) || 0 : 0;
+}
 
-  $("planBadge").textContent = paid ? "PREMIUM" : "GRATIS";
-  $("planTitle").textContent = paid ? "Premium activo" : "Aceleración hasta 8x";
-  if (paid) {
-    $("planSub").textContent = license.email
-      ? license.email
-      : "Saltos instantáneos y estadísticas desbloqueados.";
-  } else {
-    $("planSub").textContent = "Saltos instantáneos y estadísticas con Premium.";
+function skipsLeft() {
+  if (state.tier === "pro") return Infinity;
+  var limit = appSkipLimit(state.tier);
+  if (!isFinite(limit)) return Infinity;
+  return Math.max(0, limit - quotaUsedToday());
+}
+
+function tierCopy() {
+  if (state.tier === "pro") {
+    return {
+      badge: "PRO",
+      title: "Pro activo",
+      sub: "Saltos ilimitados y estadísticas.",
+    };
   }
-  $("buy").hidden = paid;
+  if (state.tier === "beta") {
+    return {
+      badge: "BETA",
+      title: APP_CONFIG.betaMaxSpeed + "x + " + APP_CONFIG.betaSkipLimit + " saltos al día",
+      sub: "Nivel beta: se queda contigo para siempre.",
+    };
+  }
+  return {
+    badge: "GRATIS",
+    title: "Hasta " + APP_CONFIG.freeMaxSpeed + "x + silencio",
+    sub: "Saltos instantáneos y estadísticas en Pro.",
+  };
+}
+
+function render() {
+  var copy = tierCopy();
+  var card = $("premiumCard");
+  if (card) card.dataset.state = state.tier;
+
+  $("planBadge").textContent = copy.badge;
+  $("planTitle").textContent = copy.title;
+  $("planSub").textContent = copy.sub;
+  $("buy").hidden = state.tier === "pro";
+
+  var left = skipsLeft();
+  var seekAvailable =
+    state.tier === "pro" || (state.tier === "beta" && left > 0);
 
   var seek = $("seek");
-  seek.disabled = !paid;
-  $("seekLock").hidden = paid;
-  seek.checked = paid ? !!savedSettings.seek : false;
+  seek.disabled = state.tier === "free";
+  seek.checked = seekAvailable ? !!savedSettings.seek : false;
+  $("seekLock").hidden = state.tier !== "free";
 
-  var max = paid ? 16 : FREE_MAX_SPEED;
-  var speed = Math.round(Number(savedSettings.speed) || 16);
-  if (speed > max) speed = max;
-  $("speed").max = String(max);
+  var note = $("seekNote");
+  if (note) {
+    if (state.tier === "beta" && left <= 0) {
+      note.hidden = false;
+      note.textContent =
+        "Sin saltos hasta mañana: sigue acelerando a " +
+        APP_CONFIG.betaMaxSpeed +
+        "x.";
+    } else if (state.tier === "free") {
+      note.hidden = false;
+      note.textContent = "Los saltos instantáneos son de Pro.";
+    } else {
+      note.hidden = true;
+      note.textContent = "";
+    }
+  }
+
+  var quotaRow = $("quotaRow");
+  if (quotaRow) {
+    quotaRow.hidden = state.tier !== "beta";
+    if (state.tier === "beta") {
+      var limit = appSkipLimit("beta");
+      var quotaVal = $("quotaVal");
+      quotaVal.textContent = left + "/" + limit;
+      quotaVal.classList.toggle("depleted", left <= 0);
+    }
+  }
+
+  var cap = appSpeedCap(state.tier);
+  var speed = Math.round(Number(savedSettings.speed) || cap);
+  if (speed > cap) speed = cap;
+  $("speed").max = String(cap);
   $("speed").value = String(speed);
   $("speedVal").textContent = speed + "x";
-  $("speedMax").textContent = max + "x";
+  $("speedMax").textContent = cap + "x";
 
   var stats = $("stats");
-  stats.classList.toggle("locked", !paid);
-  $("statsLocked").hidden = paid;
-  $("reset").disabled = !paid;
+  var isPro = state.tier === "pro";
+  stats.classList.toggle("locked", !isPro);
+  $("statsLocked").hidden = isPro;
+  $("reset").disabled = !isPro;
 
-  if (paid) {
+  if (isPro) {
     loadStats();
   } else {
     $("ads").textContent = "—";
     $("saved").textContent = "—";
   }
+
+  var footer = $("footerNote");
+  if (footer) {
+    if (state.tier === "pro") {
+      footer.textContent = "Pro activo: sin cuentas ni rastreo. No afiliado a Amazon.";
+    } else if (state.tier === "beta") {
+      footer.textContent =
+        "Beta gratuita para ti: sin cuentas ni rastreo. No afiliado a Amazon.";
+    } else {
+      footer.textContent = "Gratis, sin cuentas ni rastreo. No afiliado a Amazon.";
+    }
+  }
 }
 
-function loadLicense(refresh) {
+function loadLicense() {
   try {
-    chrome.runtime.sendMessage({ type: "getLicense", refresh: !!refresh }, function (res) {
+    chrome.runtime.sendMessage({ type: "getLicense" }, function (res) {
       if (chrome.runtime.lastError || !res) return;
-      license = { paid: !!res.paid, email: res.email || null };
-      applyLicenseUI();
+      state.paid = !!res.paid;
+      state.betaUser = !!res.betaUser;
+      state.tier = res.tier || appTier(state.paid, state.betaUser);
+      render();
     });
   } catch (e) {
     /* sin contexto de extension */
+  }
+}
+
+function loadQuota() {
+  try {
+    chrome.storage.local.get({ skipQuota: null }, function (res) {
+      var q = res && res.skipQuota;
+      state.quotaDay = q && q.day ? q.day : "";
+      state.quotaUsed = q && typeof q.used === "number" ? q.used : 0;
+      render();
+    });
+  } catch (e) {
+    /* ignore */
   }
 }
 
@@ -130,7 +222,7 @@ function loadSettings() {
     $("enabled").checked = savedSettings.enabled;
     $("mute").checked = savedSettings.mute;
     $("autoClick").checked = savedSettings.autoClick;
-    applyLicenseUI();
+    render();
     updateStatus();
   });
 }
@@ -150,7 +242,7 @@ function save(key, value) {
   chrome.storage.sync.set(obj);
 }
 
-function openPayment() {
+function openPro() {
   try {
     chrome.runtime.sendMessage({ type: "openPayment" });
   } catch (e) {
@@ -160,13 +252,27 @@ function openPayment() {
 
 document.addEventListener("DOMContentLoaded", function () {
   loadSettings();
-  loadLicense(true);
+  loadLicense();
+  loadQuota();
 
   chrome.storage.onChanged.addListener(function (changes, area) {
-    if (area === "local" && changes.license && changes.license.newValue) {
-      var lic = changes.license.newValue;
-      license = { paid: !!lic.paid, email: lic.email || null };
-      applyLicenseUI();
+    if (area === "local") {
+      if (changes.skipQuota && changes.skipQuota.newValue) {
+        var q = changes.skipQuota.newValue;
+        state.quotaDay = q.day || "";
+        state.quotaUsed = typeof q.used === "number" ? q.used : 0;
+        render();
+      }
+      if (changes.betaUser || changes.license) {
+        loadLicense();
+      }
+    }
+    if (area === "sync") {
+      for (var k in DEFAULTS) {
+        if (Object.prototype.hasOwnProperty.call(changes, k)) {
+          savedSettings[k] = changes[k].newValue;
+        }
+      }
     }
   });
 
@@ -175,18 +281,22 @@ document.addEventListener("DOMContentLoaded", function () {
     updateStatus();
   });
   $("seek").addEventListener("change", function (e) {
-    if (!license.paid) {
+    if (state.tier === "free") {
       e.target.checked = false;
-      openPayment();
+      openPro();
+      return;
+    }
+    if (state.tier === "beta" && skipsLeft() <= 0) {
+      e.target.checked = false;
+      openPro();
       return;
     }
     save("seek", e.target.checked);
   });
-  // La fila completa abre el pago cuando el salto está bloqueado.
   $("seekRow").addEventListener("click", function (e) {
-    if (!license.paid) {
+    if (state.tier === "free" || (state.tier === "beta" && skipsLeft() <= 0)) {
       e.preventDefault();
-      openPayment();
+      openPro();
     }
   });
   $("mute").addEventListener("change", function (e) {
@@ -196,22 +306,16 @@ document.addEventListener("DOMContentLoaded", function () {
     save("autoClick", e.target.checked);
   });
   $("speed").addEventListener("input", function (e) {
-    var max = license.paid ? 16 : FREE_MAX_SPEED;
-    var v = Math.min(max, Math.max(2, Number(e.target.value) || 2));
+    var cap = appSpeedCap(state.tier);
+    var v = Math.min(cap, Math.max(2, Number(e.target.value) || 2));
     e.target.value = String(v);
     $("speedVal").textContent = v + "x";
     save("speed", v);
   });
-  $("buy").addEventListener("click", openPayment);
-  $("restore").addEventListener("click", function () {
-    try {
-      chrome.runtime.sendMessage({ type: "openLogin" });
-    } catch (e) {
-      /* ignore */
-    }
-  });
+  $("buy").addEventListener("click", openPro);
+  $("proLink").addEventListener("click", openPro);
   $("reset").addEventListener("click", function () {
-    if (!license.paid) return;
+    if (state.tier !== "pro") return;
     chrome.storage.local.set({ stats: { ads: 0, savedSeconds: 0 } });
     loadStats();
   });
