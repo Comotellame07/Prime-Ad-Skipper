@@ -10,6 +10,15 @@ extpay.startBackground();
 
 var LICENSE_CACHE_MS = 12 * 60 * 60 * 1000; // 12 h
 var DEFAULT_LICENSE = { paid: false, email: null, checkedAt: 0 };
+var TERMS_URL = "https://comotellame07.github.io/Prime-Ad-Skipper/terms.html";
+
+function openTab(url) {
+  try {
+    chrome.tabs.create({ url: url });
+  } catch (e) {
+    /* ignore */
+  }
+}
 
 function readLicense(cb) {
   try {
@@ -103,18 +112,29 @@ chrome.runtime.onMessage.addListener(function (msg, sender, sendResponse) {
 
   if (msg.type === "openPayment") {
     try {
-      extpay.openPaymentPage(msg.plan || undefined);
+      var payment = extpay.openPaymentPage(msg.plan || undefined);
+      if (payment && payment.catch) {
+        // Sin ExtPay configurado o sin red: al menos muestra las condiciones.
+        payment.catch(function () {
+          openTab(TERMS_URL);
+        });
+      }
     } catch (e) {
-      /* sin red o sin configurar */
+      openTab(TERMS_URL);
     }
     return;
   }
 
   if (msg.type === "openLogin") {
     try {
-      extpay.openLoginPage();
+      var login = extpay.openLoginPage();
+      if (login && login.catch) {
+        login.catch(function () {
+          openTab(TERMS_URL);
+        });
+      }
     } catch (e) {
-      /* sin red o sin configurar */
+      openTab(TERMS_URL);
     }
   }
 });
