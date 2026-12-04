@@ -56,13 +56,34 @@ Copy-Item -LiteralPath (Join-Path $root "icons") -Destination $stage -Recurse
 Copy-Item -LiteralPath (Join-Path $root "LICENSE") -Destination $stage
 
 if (Test-Path -LiteralPath $zip) { Remove-Item -LiteralPath $zip -Force }
-Compress-Archive -Path (Join-Path $stage "*") -DestinationPath $zip -CompressionLevel Optimal -Force
+
+# Crear el ZIP asegurando barras diagonales (/) en todas las entradas (requerido por AMO)
+Add-Type -AssemblyName System.IO.Compression
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+
+$zipStream = [System.IO.File]::Open($zip, [System.IO.FileMode]::Create)
+$zipArchive = New-Object System.IO.Compression.ZipArchive($zipStream, [System.IO.Compression.ZipArchiveMode]::Create)
+
+try {
+  $files = Get-ChildItem -LiteralPath $stage -Recurse | Where-Object { -not $_.PSIsContainer }
+  foreach ($file in $files) {
+    $relPath = $file.FullName.Substring($stage.Length + 1) -replace '\\', '/'
+    [System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zipArchive, $file.FullName, $relPath, [System.IO.Compression.CompressionLevel]::Optimal) | Out-Null
+  }
+} finally {
+  $zipArchive.Dispose()
+  $zipStream.Dispose()
+}
 
 # --- Validacion ---
-Add-Type -AssemblyName System.IO.Compression.FileSystem
 $archive = [System.IO.Compression.ZipFile]::OpenRead($zip)
 try {
-  $entries = $archive.Entries | ForEach-Object { ($_.FullName -replace '\\', '/') }
+  $rawEntries = $archive.Entries | ForEach-Object { $_.FullName }
+  $hasBackslashes = $rawEntries | Where-Object { $_ -like "*\*" }
+  if ($hasBackslashes) {
+    throw ("El zip contiene barras invertidas (\\) en los nombres de archivo (rechazado por AMO): " + ($hasBackslashes -join ", "))
+  }
+  $entries = $rawEntries
 } finally {
   $archive.Dispose()
 }
