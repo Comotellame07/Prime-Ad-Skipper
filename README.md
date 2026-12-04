@@ -52,9 +52,11 @@ formulario de lista de espera (o esta página mientras no exista).
 
 **Firefox**
 
-1. Abre `about:debugging#/runtime/this-firefox`.
-2. **Cargar complemento temporal** → elige `manifest.json` de esta carpeta.
-3. Abre un título de [primevideo.com](https://www.primevideo.com) y reproduce.
+1. Genera el paquete con `package.ps1 -Target firefox` y descomprime el zip en una
+   carpeta temporal (el manifest de AMO no incluye `service_worker`).
+2. Abre `about:debugging#/runtime/this-firefox`.
+3. **Cargar complemento temporal** → elige `manifest.json` de esa carpeta.
+4. Abre un título de [primevideo.com](https://www.primevideo.com) y reproduce.
 
 **Vivaldi / Chromium**
 

@@ -42,13 +42,15 @@ Salida: `release/stream-ad-skipper-1.3.0.zip` con `manifest.json` en la raíz
 
 ## 3) Probar antes de subir (recomendado)
 
-1. Abre `about:debugging#/runtime/this-firefox`.
-2. **Cargar complemento temporal** → elige `manifest.json`.
-3. Abre el popup: debe mostrar **BETA**, 16x y 10 saltos.
-4. Mueve la velocidad y recarga el popup para comprobar que se guarda.
-5. Abre `about:addons` → Stream Ad Skipper → **Permisos**: solo debe pedir
+1. Descomprime `release/stream-ad-skipper-1.3.0-firefox.zip` en una carpeta temporal
+   (así el manifest ya viene sin `service_worker`, que Firefox no admite).
+2. Abre `about:debugging#/runtime/this-firefox`.
+3. **Cargar complemento temporal** → elige el `manifest.json` descomprimido.
+4. Abre el popup: debe mostrar **BETA**, 16x y 10 saltos.
+5. Mueve la velocidad y recarga el popup para comprobar que se guarda.
+6. Abre `about:addons` → Stream Ad Skipper → **Permisos**: solo debe pedir
    almacenamiento y acceso a los dominios de Prime Video/Amazon.
-6. Con un vídeo de Prime Video (cuenta propia) comprueba que acelera y silencia
+7. Con un vídeo de Prime Video (cuenta propia) comprueba que acelera y silencia
    durante el anuncio. Esto no se puede validar sin sesión de Prime Video.
 
 Si algo falla, revisa la consola de la página (`F12`) y la consola del complemento
